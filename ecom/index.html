@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script>
+  /* 从作品汇总页新窗口打开时，让浏览器后退键回到汇总页而非浏览器主页 */
+  (function () {
+    function hubUrl() { return new URL('../index.html', location.href).href }
+    window.addEventListener('popstate', function (e) {
+      if (e.state && e.state.__hubBack) location.replace(hubUrl())
+    })
+    try {
+      var p = new URLSearchParams(location.search)
+      if (p.get('fromHub') !== '1') return
+      p.delete('fromHub')
+      var q = p.toString()
+      var clean = location.pathname + (q ? '?' + q : '') + location.hash
+      history.replaceState({ __hubBack: true }, '', hubUrl())
+      history.pushState({ __module: true }, '', clean)
+    } catch (e) {}
+  })()
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电商客户价值分层分析系统 · 静态演示</title>
+  <meta name="description" content="Python / pandas / scikit-learn / PyQt5 电商客户价值分层分析工具的静态演示：初始状态与桌面工具一致，点击导入数据、运行分析可复现字段识别、清洗退款、RFM + KMeans 分群与六图报告。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='sans-serif'%3EE%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --line:#e6eaf0; --soft:#f8fafc; --muted:#94a3b8; --ink:#0f172a; --accent:#2563eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size:12px; color:var(--ink); background:#fff; line-height:1.6; }
+    .app { display:flex; height:100vh; min-height:560px; }
+    .side { width:184px; flex:0 0 184px; border-right:1px solid var(--line); background:var(--soft); display:flex; flex-direction:column; }
+    .brand { padding:18px 16px 16px; border-bottom:1px solid var(--line); }
+    .brand b { display:block; font-size:15px; font-weight:700; }
+    .brand small { display:block; font-size:10px; color:var(--muted); margin-top:2px; }
+    .navs { padding:12px 10px; }
+    .nav { display:block; width:100%; text-align:left; font:inherit; font-size:13px; padding:9px 12px; margin-bottom:4px; border:0; border-radius:6px; background:transparent; color:#475569; cursor:pointer; }
+    .nav:hover { background:#eef2f7; }
+    .nav.active { background:#e8f0ff; color:var(--accent); font-weight:600; }
+    .side-foot { margin-top:auto; padding:12px; border-top:1px solid var(--line); }
+    .cap { font-size:10px; color:var(--muted); margin-bottom:7px; letter-spacing:.05em; }
+    .status { display:flex; align-items:center; gap:6px; font-size:11px; color:#64748b; padding:4px 8px; margin-bottom:5px; background:#fff; border:1px solid var(--line); border-radius:6px; }
+    .status i { width:6px; height:6px; border-radius:50%; background:#cbd5e1; flex:none; }
+    .status.ok { color:#059669; border-color:#a7f3d0; background:#f0fdf4; }
+    .status.ok i { background:#10b981; }
+    .status.run { color:#2563eb; border-color:#bfdbfe; background:#eff6ff; }
+    .status.run i { background:#3b82f6; }
+    .side-link { display:block; margin-top:10px; font-size:11px; color:var(--accent); text-decoration:none; }
+    .main { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:18px 18px; border-bottom:1px solid var(--line); }
+    .top h1 { font-size:19px; font-weight:700; line-height:1.4; }
+    .top p { font-size:11px; color:#64748b; }
+    .actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .btn { font:inherit; font-size:11px; padding:6px 11px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; color:#334155; cursor:pointer; white-space:nowrap; }
+    .btn:hover { background:#f1f5f9; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+    .btn.primary:hover { background:#1d4ed8; }
+    .content { flex:1; overflow:auto; padding:14px 18px 20px; }
+    .kpis { display:grid; grid-template-columns:repeat(3,minmax(190px,1fr)); gap:10px; margin-bottom:12px; }
+    .kpi { border:1px solid var(--line); border-radius:9px; padding:12px 14px; background:#fff; min-height:88px; }
+    .kpi b { display:block; font-size:18px; font-weight:700; line-height:1.5; }
+    .kpi b.blank { color:var(--muted); }
+    .kpi b small { font-size:11px; color:#64748b; font-weight:400; }
+    .kpi span { display:block; font-size:11px; color:var(--muted); margin-top:4px; }
+    .panel { border:1px solid var(--line); border-radius:9px; padding:12px 14px; margin-bottom:12px; background:#fff; }
+    .panel h2 { font-size:13px; font-weight:700; margin-bottom:2px; }
+    .panel .sub { font-size:11px; color:var(--muted); margin-bottom:10px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    table { width:100%; border-collapse:collapse; font-size:11px; }
+    th,td { text-align:left; padding:7px 9px; border-bottom:1px solid #f1f5f9; white-space:nowrap; }
+    th { color:#64748b; font-weight:500; background:var(--soft); border-bottom:1px solid var(--line); }
+    td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .empty { display:grid; place-items:center; text-align:center; color:var(--muted); min-height:150px; font-size:12px; line-height:1.9; }
+    .empty small { display:block; color:#cbd5e1; font-size:28px; margin-bottom:4px; }
+    .mini { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+    .mini div { border:1px solid var(--line); border-radius:8px; padding:9px 11px; background:#fbfcfe; }
+    .mini b { display:block; font-size:14px; }
+    .mini b.blank { color:var(--muted); }
+    .mini span { font-size:11px; color:var(--muted); }
+    .cols { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr); gap:12px; }
+    .toolbar { display:flex; gap:7px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+    .toolbar select,.toolbar input { font:inherit; font-size:11px; border:1px solid var(--line); border-radius:6px; padding:5px 8px; background:#fff; color:var(--ink); }
+    .toolbar input { min-width:140px; }
+    .pager { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:11px; color:var(--muted); }
+    .pager button { font:inherit; font-size:11px; border:1px solid var(--line); background:#fff; border-radius:5px; padding:3px 9px; margin-left:5px; color:#475569; cursor:pointer; }
+    .pager button:disabled { color:#cbd5e1; cursor:default; }
+    .legend { font-size:10px; color:var(--muted); margin:10px 0; line-height:1.8; }
+    .callout { background:#f8fafc; border-radius:7px; padding:9px 11px; font-size:11px; color:#64748b; margin-top:10px; }
+    .callout b { color:var(--ink); }
+    .tag { display:inline-block; font-size:10px; border-radius:5px; padding:1px 6px; background:#eff6ff; color:var(--accent); }
+    .tag.green { background:#ecfdf5; color:#059669; }
+    .tag.amber { background:#fffbeb; color:#b45309; }
+    .chart-shell { border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+    .chart-shell iframe { display:block; width:100%; height:620px; border:0; }
+    .insight h3 { font-size:12px; margin:14px 0 5px; }
+    .insight p,.insight li { font-size:11px; color:#475569; line-height:1.9; }
+    .insight ul { margin-left:18px; }
+    .logdock { flex:0 0 112px; border-top:1px solid var(--line); padding:8px 18px 10px; background:#fff; }
+    .loghead { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+    .loghead b { font-size:12px; }
+    .loghead button { font:inherit; font-size:10px; border:1px solid var(--line); background:#fff; border-radius:5px; padding:2px 9px; cursor:pointer; color:#475569; }
+    .loghead span { font-size:10px; color:var(--muted); }
+    .logbody { height:76px; overflow:auto; background:#f6f9ff; border:1px solid #dbe7ff; border-radius:7px; padding:7px 10px; font-size:11px; color:#1d4ed8; }
+    .logbody div { padding:1px 0; }
+    .logbody .warn { color:#b45309; }
+    .logbody .dim { color:#64748b; }
+    .mask { position:fixed; inset:0; background:rgba(15,23,42,.3); z-index:9; }
+    .modal { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(420px,92vw); background:#fff; border-radius:11px; box-shadow:0 18px 50px rgba(15,23,42,.2); z-index:10; padding:18px 20px; }
+    .modal h2 { font-size:14px; margin-bottom:4px; }
+    .modal .sub { font-size:11px; color:var(--muted); margin-bottom:14px; }
+    .file { display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line); border-radius:7px; padding:9px 11px; margin-bottom:12px; }
+    .file b { display:block; font-size:12px; }
+    .file small { color:var(--muted); font-size:10px; }
+    .modal .actions { justify-content:flex-end; }
+    .drawer { position:fixed; right:0; top:0; bottom:0; width:320px; max-width:90vw; background:#fff; z-index:10; border-left:1px solid var(--line); box-shadow:-8px 0 24px rgba(15,23,42,.08); padding:20px; overflow:auto; }
+    .drawer h2 { font-size:15px; margin-bottom:4px; }
+    .drawer .sub { font-size:11px; color:var(--muted); margin-bottom:16px; }
+    .opt-group { margin-bottom:14px; }
+    .opt-group b { display:block; font-size:12px; margin-bottom:5px; }
+    .opt { display:block; width:100%; text-align:left; font:inherit; font-size:11px; padding:6px 9px; border:1px solid var(--line); background:#fff; border-radius:6px; margin-bottom:4px; color:#475569; cursor:pointer; }
+    .opt.on { border-color:var(--accent); background:#eff6ff; color:#1d4ed8; font-weight:600; }
+    @media (max-width:860px) {
+      .app { flex-direction:column; height:auto; min-height:100vh; }
+      .side { width:100%; flex:none; flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; border-right:0; border-bottom:1px solid var(--line); }
+      .brand,.side-foot { display:none; }
+      .navs { display:flex; padding:0; gap:4px; flex-wrap:wrap; }
+      .nav { width:auto; margin:0; }
+      .content { overflow:visible; }
+      .kpis { grid-template-columns:repeat(2,minmax(150px,1fr)); }
+      .cols { grid-template-columns:1fr; }
+      .chart-shell iframe { height:500px; }
+      .logdock { flex:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><b>客户价值分层</b><small>Customer Value Analytics</small></div>
+      <div class="navs">
+        <button class="nav active" type="button" data-view="overview">数据概览</button>
+        <button class="nav" type="button" data-view="segments">客户分群</button>
+        <button class="nav" type="button" data-view="charts">图表分析</button>
+        <button class="nav" type="button" data-view="insight">运营洞察</button>
+      </div>
+      <div class="side-foot">
+        <div class="cap">运行状态</div>
+        <div class="status" id="stData"><i></i><span>数据：未导入</span></div>
+        <div class="status ok" id="stModel"><i></i><span>模型：已加载 K=6</span></div>
+        <div class="status" id="stAnalysis"><i></i><span>分析：未运行</span></div>
+        <a class="side-link" href="../index.html">← 返回作品集首页</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div>
+          <h1>电商客户价值分层分析系统</h1>
+          <p>导入订单数据后，系统将自动完成清洗、RFM 构建与客户分群</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="btnImport">导入数据</button>
+          <button class="btn" type="button" id="btnParam">口径设置</button>
+          <button class="btn" type="button" id="btnModel">加载模型</button>
+          <button class="btn" type="button" id="btnTrain">重新训练</button>
+          <button class="btn primary" type="button" id="btnRun">运行分析</button>
+          <button class="btn" type="button" id="btnExport">导出结果</button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="view" data-view="overview">
+          <div class="kpis">
+            <div class="kpi"><b class="blank" id="kCustomers">—</b><span>清洗后的独立客户</span></div>
+            <div class="kpi"><b class="blank" id="kOrders">—</b><span>剔除异常后的记录数</span></div>
+            <div class="kpi"><b class="blank" id="kAmount">—</b><span>数量 × 单价汇总</span></div>
+            <div class="kpi"><b class="blank" id="kAov">—</b><span>销售额 / 订单数</span></div>
+            <div class="kpi"><b class="blank" id="kRange">—</b><span>首单至末单</span></div>
+            <div class="kpi"><b class="blank" id="kCluster">—</b><span id="kClusterNote">模型尚未运行</span></div>
+          </div>
+          <div class="panel">
+            <h2>数据清洗明细</h2>
+            <div class="sub">从原始文件到可建模数据，每一步的处理量</div>
+            <table>
+              <thead><tr><th>处理环节</th><th class="num">数量</th><th>说明</th></tr></thead>
+              <tbody id="cleanBody"></tbody>
+            </table>
+            <div class="mini">
+              <div><b class="blank" id="mSku">—</b><span>商品种类</span></div>
+              <div><b class="blank" id="mCountry">—</b><span>覆盖国家</span></div>
+              <div><b class="blank" id="mDaily">—</b><span>日均订单</span></div>
+              <div><b class="blank" id="mMax">—</b><span>单笔最高金额</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view="segments" hidden>
+          <div class="cols">
+            <div class="panel">
+              <h2>客户分群明细</h2>
+              <div class="sub">按客户价值展示 R/F/M 与聚类结果</div>
+              <div class="toolbar">
+                <select id="groupFilter"><option value="">全部群体</option></select>
+                <input id="searchInput" type="search" placeholder="搜索客户编号 / 业务标签">
+              </div>
+              <div id="custWrap"></div>
+            </div>
+            <div class="panel">
+              <h2>群体画像</h2>
+              <div class="sub">各群体的规模、RFM 均值与销售额贡献</div>
+              <div id="profileWrap"></div>
+              <div class="legend">R：最近购买间隔（天，越小越好）　F：订单次数　M：累计消费　额占比：销售额占比</div>
+              <div class="callout" id="conclusion">分析完成后这里会给出一句话结论</div>
+              <div class="callout" id="metrics">模型指标将在此显示</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view="charts" hidden>
+          <div class="panel">
+            <h2>图表分析</h2>
+            <div class="sub">六张图：客户数量 / 销售额结构 / R-F 与 F-M 散点 / 雷达 / 月度趋势</div>
+            <div id="chartWrap"></div>
+          </div>
+        </section>
+
+        <section class="view insight" data-view="insight" hidden>
+          <div class="panel">
+            <h2>运营洞察</h2>
+            <div class="sub">群体结构、关键发现与分群运营建议</div>
+            <div id="insightWrap"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="logdock">
+        <div class="loghead"><b>运行日志</b><span id="logDate">2026年12月2日 星期三</span><button type="button" id="btnClearLog">清空</button></div>
+        <div class="logbody" id="logBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mask" id="mask" hidden></div>
+  <div class="modal" id="importModal" hidden>
+    <h2>导入数据</h2>
+    <p class="sub">静态演示页不读取本机文件，请选择内置的示例数据集</p>
+    <div class="file">
+      <div><b>Retail_6000_Order.csv</b><small>6,000 行 · 字段指纹 e56922d10dbf · 金额口径：数量 × 单价</small></div>
+      <button class="btn primary" type="button" id="btnDoImport">打开</button>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="btnCancelImport">取消</button>
+    </div>
+  </div>
+  <aside class="drawer" id="drawer" hidden>
+    <h2>口径设置</h2>
+    <p class="sub">真实工具中切换口径会立即重洗数据，并写入报告留痕。</p>
+    <div class="opt-group"><b>金额口径</b>
+      <button class="opt on" type="button" data-group="amount">数量 × 单价（明细累计）</button>
+      <button class="opt" type="button" data-group="amount">订单金额列（整单参考）</button>
+    </div>
+    <div class="opt-group"><b>退款口径</b>
+      <button class="opt" type="button" data-group="refund">剔除退货行（毛额）</button>
+      <button class="opt" type="button" data-group="refund">按订单净额冲减</button>
+      <button class="opt on" type="button" data-group="refund">按客户 + 商品净额冲减</button>
+    </div>
+    <div class="opt-group"><b>极端值</b>
+      <button class="opt on" type="button" data-group="outlier">缩尾至 99.9 分位（不删行）</button>
+      <button class="opt" type="button" data-group="outlier">剔除 99.9 分位以上记录</button>
+      <button class="opt" type="button" data-group="outlier">关闭</button>
+    </div>
+    <div class="opt-group"><b>去重</b>
+      <button class="opt on" type="button" data-group="dedup">业务键去重（订单号 + 商品 + 数量 + 单价）</button>
+      <button class="opt" type="button" data-group="dedup">全列严格去重</button>
+    </div>
+    <div class="opt-group"><b>聚类</b>
+      <button class="opt on" type="button" data-group="cluster">已加载模型包 K=6</button>
+      <button class="opt" type="button" data-group="cluster">重新扫描 K=2–8（当前数据集最优 K=6）</button>
+    </div>
+  </aside>
+
+  <script>
+    var S = { data:false, model:true, analysis:false }
+    var LOG = [
+      '[21:49:19] 已载入模型包：K=6，训练于 200 客户，创建于 2026-12-02 08:32:06',
+      '[21:49:19] K 扫描记录：K=2:0.356, K=3:0.377, K=4:0.406, K=5:0.418, K=6:0.428, K=7:0.413, K=8:0.434',
+      '[21:49:19] 提示：当前 openpyxl 为 3.0.10，建议升级（pip install -U openpyxl），否则导出文件无法用 pandas 读取'
+    ]
+    var cleanRows = [
+      ['原始记录数', '6,000', '文件中的原始行数'],
+      ['缺失单元格', '0', '所有字段的空值合计'],
+      ['重复记录', '0', '完全重复的行'],
+      ['无效日期', '0', '无法解析的订单时间'],
+      ['数值解析失败', '0', 'to_numeric(errors="coerce")'],
+      ['业务键去重', '0', '订单号 + 商品 + 数量 + 单价'],
+      ['极端值处理', '0', '缩尾至 99.9 分位，压制 0 个值'],
+      ['退款冲减', '¥0', '本数据集无退货记录，毛额 = 净额'],
+      ['有效记录数', '6,000', '清洗完成，进入 RFM 构建']
+    ]
+    var groups = [
+      { name:'核心价值客户', n:32, share:16.0, amount:632256.92, ashare:23.96, r:18.4, f:35.3, m:19758.0 },
+      { name:'重要保持客户', n:23, share:11.5, amount:496638.19, ashare:18.82, r:193.2, f:33.9, m:21593.0 },
+      { name:'活跃低价值客户', n:64, share:32.0, amount:824793.03, ashare:31.25, r:28.9, f:27.5, m:12887.4 },
+      { name:'一般价值客户', n:24, share:12.0, amount:146966.38, ashare:5.57, r:226.4, f:34.3, m:6123.6 },
+      { name:'沉睡客户', n:26, share:13.0, amount:395428.65, ashare:14.98, r:203.2, f:26.1, m:15208.8 },
+      { name:'流失风险客户', n:31, share:15.5, amount:142975.38, ashare:5.42, r:222.5, f:26.7, m:4612.1 }
+    ]
+    var samples = [
+      ['C10021', 0, '2025-11-02', 35, 19850.0], ['C10057', 0, '2025-10-30', 34, 18960.5],
+      ['C10108', 1, '2025-05-11', 34, 21870.2], ['C10166', 2, '2025-10-22', 28, 13020.8],
+      ['C10204', 2, '2025-10-18', 27, 12450.4], ['C10258', 3, '2025-04-08', 34, 6080.6],
+      ['C10311', 4, '2025-05-01', 26, 15120.0], ['C10447', 5, '2025-04-11', 27, 4720.5],
+      ['C10489', 5, '2025-04-05', 26, 4380.0]
+    ]
+    function fmt(n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits:d || 0, maximumFractionDigits:d || 0 }) }
+    function now() { var d = new Date(); return [d.getHours(),d.getMinutes(),d.getSeconds()].map(function(x){return String(x).padStart(2,'0')}).join(':') }
+    function log(text, cls) { LOG.push('[' + now() + '] ' + text + (cls ? '@@' + cls : '')); paintLog() }
+    function paintLog() {
+      var el = document.getElementById('logBody')
+      el.innerHTML = ''
+      LOG.forEach(function (line) {
+        var div = document.createElement('div')
+        var parts = line.split('@@')
+        div.textContent = parts[0]
+        if (parts[1]) div.className = parts[1]
+        el.appendChild(div)
+      })
+      el.scrollTop = el.scrollHeight
+    }
+    function setStatus(id, ok, run, text) {
+      var el = document.getElementById(id)
+      el.className = 'status' + (ok ? ' ok' : run ? ' run' : '')
+      el.querySelector('span').textContent = text
+    }
+    function setKpi(id, text, blank) {
+      var el = document.getElementById(id)
+      el.textContent = text
+      el.className = blank ? 'blank' : ''
+    }
+
+    function render() {
+      setStatus('stData', S.data, false, S.data ? '数据：已导入' : '数据：未导入')
+      setStatus('stModel', S.model, false, S.model ? '模型：已加载 K=6' : '模型：未加载')
+      setStatus('stAnalysis', S.analysis, false, S.analysis ? '分析：已完成' : '分析：未运行')
+
+      setKpi('kCustomers', S.data ? '200' : '—', !S.data)
+      setKpi('kOrders', S.data ? '6,000' : '—', !S.data)
+      setKpi('kAmount', S.data ? '¥2,639,059' : '—', !S.data)
+      setKpi('kAov', S.data ? '¥439.84' : '—', !S.data)
+      setKpi('kRange', S.data ? '2023-06-04 至 2025-11-20' : '—', !S.data)
+      document.getElementById('kRange').style.fontSize = S.data ? '13px' : '18px'
+      setKpi('kCluster', S.analysis ? '6 群' : '—', !S.analysis)
+      document.getElementById('kClusterNote').textContent = S.analysis ? '轮廓 0.428 · CH 132.0（训练样本）' : '模型尚未运行'
+
+      var cb = document.getElementById('cleanBody')
+      cb.innerHTML = ''
+      if (!S.data) {
+        cb.innerHTML = '<tr><td colspan="3"><div class="empty" style="min-height:118px">导入数据后显示逐环节清洗统计</div></td></tr>'
+      } else {
+        cleanRows.forEach(function (r) {
+          var tr = document.createElement('tr')
+          tr.innerHTML = '<td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td>' + r[2] + '</td>'
+          cb.appendChild(tr)
+        })
+      }
+      setKpi('mSku', S.data ? '10' : '—', !S.data)
+      setKpi('mCountry', S.data ? '6' : '—', !S.data)
+      setKpi('mDaily', S.data ? '7' : '—', !S.data)
+      setKpi('mMax', S.data ? '2,440' : '—', !S.data)
+
+      var cw = document.getElementById('custWrap')
+      if (!S.analysis) {
+        cw.innerHTML = '<div class="empty"><div><small>⌁</small>客户分群明细为空<br>导入订单数据并运行分析后，这里会显示客户级 R/F/M 与聚类标签</div></div><div class="pager"><span>共 0 条</span><div><button disabled>上一页</button><button disabled>下一页</button></div></div>'
+      } else {
+        drawCustomers()
+      }
+
+      var pw = document.getElementById('profileWrap')
+      if (!S.analysis) {
+        pw.innerHTML = '<div class="empty" style="min-height:180px">群体画像暂未生成</div>'
+        document.getElementById('conclusion').textContent = '分析完成后这里会给出一句话结论'
+        document.getElementById('metrics').textContent = '模型指标将在此显示'
+      } else {
+        var html = '<table><thead><tr><th>业务标签</th><th class="num">人数</th><th class="num">占比</th><th class="num">R</th><th class="num">F</th><th class="num">M</th><th class="num">额占比</th></tr></thead><tbody>'
+        groups.forEach(function (g) {
+          html += '<tr><td><span class="tag">' + g.name + '</span></td><td class="num">' + g.n + '</td><td class="num">' + g.share.toFixed(1) + '%</td><td class="num">' + g.r.toFixed(1) + '</td><td class="num">' + g.f.toFixed(1) + '</td><td class="num">' + fmt(g.m,1) + '</td><td class="num">' + g.ashare.toFixed(1) + '%</td></tr>'
+        })
+        document.getElementById('profileWrap').innerHTML = html + '</tbody></table>'
+        document.getElementById('conclusion').innerHTML = '<b>分析完成：</b>当前数据集得到 6 群，核心价值客户 32 人（16.0%）贡献 23.96% 销售额；核心与重要保持两类合计贡献 42.8%。'
+        document.getElementById('metrics').innerHTML = '<b>模型指标：</b>轮廓系数 0.428 · CH 指数 132.0 · 标签沿用模型包映射（K=6，训练于 200 位客户）。'
+      }
+
+      var cw2 = document.getElementById('chartWrap')
+      if (!S.analysis) {
+        cw2.innerHTML = '<div class="empty" style="min-height:460px"><div><small>◫</small>暂无图表数据<br>导入订单数据并运行分析后，这里会显示六张分析图</div></div>'
+      } else {
+        cw2.innerHTML = '<div class="chart-shell"><iframe src="report.html" title="六图离线报告" loading="lazy"></iframe></div><div class="legend">报告由工具同一条代码链路生成，ECharts 已内联，断网可看。<a href="report.html" target="_blank" rel="noopener" style="color:var(--accent)">新窗口打开 ↗</a>　<a href="report_test.html" target="_blank" rel="noopener" style="color:var(--accent)">另一份测试集 3 群报告 ↗</a></div>'
+      }
+
+      var iw = document.getElementById('insightWrap')
+      if (!S.analysis) {
+        iw.innerHTML = '<div class="empty" style="min-height:420px">运行分析后，这里会给出群体结构、关键发现与分群运营建议。</div>'
+      } else {
+        iw.innerHTML =
+          '<h3>一、数据与模型概况</h3><p>Retail_6000_Order.csv：6,000 订单 / 200 客户，2023-06-04 至 2025-11-20，销售额 ¥2,639,059（数量 × 单价汇总），客单 ¥439.84。模型包 K=6 就在这 200 位客户上训练，标签沿用模型包映射，轮廓 0.428 / CH 132.0。</p>' +
+          '<h3>二、群体结构</h3><p>核心价值客户 32 人（16.0%）贡献 ¥632,257（23.96%）；活跃低价值客户 64 人（32.0%）贡献 ¥824,793（31.25%）；重要保持客户 23 人（11.5%）贡献 ¥496,638（18.82%），人均消费最高（¥21,593）。</p>' +
+          '<h3>三、关键发现</h3><ul><li>核心与重要保持两类合计占 27.5% 人数、42.8% 销售额，是高价值基本盘。</li><li>沉睡客户与流失风险客户合计 57 人（28.5%），R 均值 203–223 天，召回窗口已经偏晚。</li><li>活跃低价值客户人数最多（32%），F 均值 27.5、M 均值 ¥12,887，适合做客单提升。</li><li>另一份电商订单测试数据集.csv（5,000 / 500）直接复用 K=6 时只覆盖 3 个簇、轮廓 0.244，说明跨数据集复用模型会损失分离度。</li></ul>' +
+          '<h3>四、分群运营建议</h3><ul><li><b>核心价值客户</b>：维持权益与供货稳定，优先复购提醒，防止高价值人群流失。</li><li><b>重要保持客户</b>：高客单、长间隔，适合一对一维护与新品优先体验。</li><li><b>活跃低价值客户</b>：用凑单券与搭配推荐把频次转化为客单。</li><li><b>沉睡 / 流失风险客户</b>：分层召回，优先处理 M 均值仍高的沉睡客户。</li></ul>' +
+          '<h3>五、口径与局限</h3><p>销售额按「数量 × 单价」累计；本数据集无退货记录，退款冲减为 0；极端值缩尾至 99.9 分位但实际压制 0 个值。本页为静态演示，初始状态与桌面工具一致，结果由工具代码离线计算生成。</p>'
+      }
+    }
+
+    var page = 0
+    function drawCustomers() {
+      var g = document.getElementById('groupFilter').value
+      var q = document.getElementById('searchInput').value.trim().toLowerCase()
+      var list = samples.filter(function (s) {
+        var name = groups[s[1]].name
+        return (!g || name === g) && (!q || s[0].toLowerCase().indexOf(q) >= 0 || name.toLowerCase().indexOf(q) >= 0)
+      })
+      var pages = Math.max(1, Math.ceil(list.length / 3))
+      if (page >= pages) page = 0
+      var slice = list.slice(page * 3, page * 3 + 3)
+      var html = '<table><thead><tr><th>客户编号</th><th>业务标签</th><th class="num">聚类</th><th class="num">最近购买日</th><th class="num">订单次数</th><th class="num">累计消费</th><th class="num">平均客单</th></tr></thead><tbody>'
+      if (!slice.length) html += '<tr><td colspan="7"><div class="empty" style="min-height:140px">没有匹配的客户</div></td></tr>'
+      slice.forEach(function (s) {
+        html += '<tr><td>' + s[0] + '</td><td><span class="tag">' + groups[s[1]].name + '</span></td><td class="num">' + s[1] + '</td><td class="num">' + s[2] + '</td><td class="num">' + s[3] + '</td><td class="num">¥' + fmt(s[4],1) + '</td><td class="num">¥' + fmt(s[4]/s[3],1) + '</td></tr>'
+      })
+      html += '</tbody></table><div class="pager"><span>共 ' + list.length + ' 条示例记录（数据集共 200 位客户）</span><div><button type="button" id="prevPage"' + (page === 0 ? ' disabled' : '') + '>上一页</button><button type="button" id="nextPage"' + (page >= pages-1 ? ' disabled' : '') + '>下一页</button></div></div>'
+      document.getElementById('custWrap').innerHTML = html
+      var p = document.getElementById('prevPage'), n = document.getElementById('nextPage')
+      p.addEventListener('click', function () { page--; drawCustomers() })
+      n.addEventListener('click', function () { page++; drawCustomers() })
+    }
+
+    var views = document.querySelectorAll('.view[data-view]')
+    var navs = document.querySelectorAll('.nav[data-view]')
+    function show(v) {
+      navs.forEach(function (n) { n.classList.toggle('active', n.getAttribute('data-view') === v) })
+      views.forEach(function (x) { x.hidden = x.getAttribute('data-view') !== v })
+      document.getElementById('content').scrollTop = 0
+    }
+    navs.forEach(function (n) { n.addEventListener('click', function () { show(n.getAttribute('data-view')); history.replaceState(null,'','#' + n.getAttribute('data-view')) }) })
+    window.addEventListener('hashchange', function () { var h = location.hash.replace('#',''); if (['overview','segments','charts','insight'].indexOf(h) >= 0) show(h) })
+    var init = location.hash.replace('#','')
+    if (['overview','segments','charts','insight'].indexOf(init) >= 0) show(init)
+
+    var filter = document.getElementById('groupFilter')
+    groups.forEach(function (g) { var o = document.createElement('option'); o.value = g.name; o.textContent = g.name; filter.appendChild(o) })
+    filter.addEventListener('change', function () { page = 0; if (S.analysis) drawCustomers() })
+    document.getElementById('searchInput').addEventListener('input', function () { page = 0; if (S.analysis) drawCustomers() })
+
+    var mask = document.getElementById('mask')
+    var importModal = document.getElementById('importModal')
+    var drawer = document.getElementById('drawer')
+    function closeAll() { mask.hidden = true; importModal.hidden = true; drawer.hidden = true }
+    document.getElementById('btnImport').addEventListener('click', function () { mask.hidden = false; importModal.hidden = false })
+    document.getElementById('btnCancelImport').addEventListener('click', closeAll)
+    mask.addEventListener('click', closeAll)
+    document.getElementById('btnParam').addEventListener('click', function () { mask.hidden = false; drawer.hidden = false })
+    document.getElementById('btnClearLog').addEventListener('click', function () { LOG = []; paintLog() })
+    document.querySelectorAll('.opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.opt[data-group="' + b.getAttribute('data-group') + '"]').forEach(function (o) { o.classList.remove('on') })
+        b.classList.add('on')
+      })
+    })
+
+    document.getElementById('btnDoImport').addEventListener('click', function () {
+      closeAll()
+      if (S.data) { log('数据已导入，无需重复导入', 'dim'); return }
+      S.data = true
+      log('读取文件：Retail_6000_Order.csv（6,000 行，utf-8-sig）')
+      log('字段映射：指纹 e56922d10dbf 命中 JSON 记忆，9 个标准字段自动沿用')
+      log('清洗完成：有效记录 6,000 条 · 客户 200 · 销售额 ¥2,639,059 · 缩尾 0 个值')
+      render()
+      show('overview')
+    })
+    document.getElementById('btnModel').addEventListener('click', function () {
+      S.model = true
+      log('已载入模型包：K=6，训练于 200 客户，创建于 2026-12-02 08:32:06')
+      log('K 扫描记录：K=2:0.356, K=3:0.377, K=4:0.406, K=5:0.418, K=6:0.428, K=7:0.413, K=8:0.434')
+      render()
+    })
+    document.getElementById('btnTrain').addEventListener('click', function () {
+      log('重新扫描 K=2–8：当前数据 Retail_6000_Order.csv 最优 K=6（轮廓 0.428），另一份测试集最优 K=3（轮廓 0.369）', 'dim')
+      log('提示：静态演示不重新拟合模型；真实工具会用 joblib 打包新模型与指纹', 'dim')
+    })
+    document.getElementById('btnExport').addEventListener('click', function () {
+      if (!S.analysis) { log('请先导入数据并运行分析，再导出结果', 'warn'); return }
+      window.open('report.html', '_blank', 'noopener')
+    })
+
+    var steps = [
+      '读取文件 · Retail_6000_Order.csv（utf-8-sig）',
+      '字段映射 · 指纹 e56922d10dbf 命中，沿用 JSON 记忆',
+      '清洗 · 日期 / 数值 / 业务键去重 / 退款冲减 / 缩尾 0 个值',
+      '有效记录 6,000 条 · 销售额 ¥2,639,059 · 客户 200',
+      '载入模型包 · K=6（训练于本数据集 200 位客户）',
+      '模型指纹匹配 · 标签沿用模型包映射',
+      'KMeans 预测 · 当前数据集得到 6 群 · 轮廓 0.428 · CH 132.0',
+      '导出报告 · 六图单文件 HTML（ECharts 内联）'
+    ]
+    document.getElementById('btnRun').addEventListener('click', function () {
+      if (!S.data) { log('请先导入订单数据，再运行分析', 'warn'); return }
+      if (S.analysis) { log('分析已完成，可切换页面查看结果', 'dim'); return }
+      var btn = document.getElementById('btnRun')
+      btn.disabled = true
+      setStatus('stAnalysis', false, true, '分析：运行中…')
+      var i = 0
+      var timer = setInterval(function () {
+        log('✓ ' + steps[i])
+        i++
+        if (i >= steps.length) {
+          clearInterval(timer)
+          S.analysis = true
+          btn.disabled = false
+          render()
+          show('segments')
+        }
+      }, 260)
+    })
+
+    paintLog()
+    render()
+  </script>
+</body>
+</html>

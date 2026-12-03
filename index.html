@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品汇总｜内容增长｜数据建模｜全栈开发</title>
+  <meta name="description" content="汇总三项代表性项目：垂类账号内容运营与数据增长（526 条作品、2968.9 万播放）、电商客户价值分层分析工具（桌面离线版，RFM+KMeans 聚类分群）、智能乡镇政务管理系统（RAG 政策问答、AI 智能填表），点击模块查看详情。">
+  <meta property="og:title" content="作品汇总｜内容增长｜数据建模｜全栈开发">
+  <meta property="og:description" content="汇总三项代表性项目：垂类账号内容运营、电商客户价值分层分析工具、智能乡镇政务管理系统，点击模块查看详情。">
+  <meta property="og:image" content="assets/town-gov-preview.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --soft: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-size: 16px; font-weight: 600; }
+    nav { display: flex; gap: 24px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+
+    .hero { padding: 56px 0 36px; }
+    .hero h1 { font-size: 32px; line-height: 1.3; font-weight: 600; margin-bottom: 14px; }
+    .hero p { max-width: 860px; color: var(--muted); font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-top: 28px;
+    }
+    .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--soft); }
+    .kpi b { display: block; font-size: 22px; font-weight: 600; color: var(--accent); line-height: 1.3; }
+    .kpi span { font-size: 12px; color: var(--muted); }
+
+    section { padding: 32px 0; border-top: 1px solid var(--line); }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      position: relative; border: 1px solid var(--line); border-radius: 12px;
+      padding: 22px; background: #fff; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .card:hover { border-color: #93b4f5; background: var(--soft); }
+    .card.active { border: 2px solid var(--accent); padding: 21px; background: #f5f8ff; }
+    .num { font-size: 12px; color: var(--accent); letter-spacing: .12em; font-weight: 600; }
+    .card h3 { font-size: 17px; font-weight: 600; margin: 8px 0; line-height: 1.45; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .metrics {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0;
+      font-size: 12px; color: var(--ink);
+    }
+    .metrics span { background: #eef2f7; border-radius: 5px; padding: 3px 9px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+    .stack span { font-size: 12px; color: var(--accent); background: #eff6ff; border-radius: 5px; padding: 3px 9px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .btn {
+      font-size: 13px; text-decoration: none; padding: 7px 14px; border-radius: 7px;
+      border: 1px solid var(--accent); color: var(--accent); background: #fff;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn:hover { opacity: .85; }
+
+    .stage-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .stage-head h2 { font-size: 17px; font-weight: 600; }
+    .stage-head p { font-size: 13px; color: var(--muted); }
+    .role-switch { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .role-switch span { font-size: 12px; color: var(--muted); margin-right: 4px; }
+    .role-switch button {
+      font-size: 12px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+    }
+    .role-switch button.active { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
+    .frame-shell {
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      background: var(--soft); height: 78vh; min-height: 620px;
+    }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    @media (max-width: 640px) {
+      .hero { padding: 40px 0 30px; }
+      .hero h1 { font-size: 26px; }
+      nav { gap: 14px; }
+      .frame-shell { height: 70vh; min-height: 500px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">作品汇总</div>
+      <nav>
+        <a href="#modules">作品模块</a>
+        <a href="#stage-section">在线查看</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>内容增长｜数据建模｜全栈开发</h1>
+      <p>汇总三项代表性项目：<br>
+        垂类账号｜内容运营 &amp; 数据增长<br>
+        &emsp;&emsp;独立闭环运营：从选题规划、脚本撰写、视频剪辑、上线发布到数据复盘全流程自主落地。持续运营近 20 个月、稳定周更，共产出 526 条作品，累计播放 2968.9 万。<br>
+        电商客户价值分层分析工具（桌面离线版）<br>
+        &emsp;&emsp;封装端侧离线可复现分析管线，包含字段自动识别、退款规则对齐与数据清洗、RFM+KMeans 聚类分群、分析报告一键导出模块。<br>
+        智能乡镇政务管理系统<br>
+        &emsp;&emsp;多角色权限设计（村民 / 工作人员 / 管理员），覆盖农户台账、补贴申诉等政务业务；集成 RAG 政策问答、AI 智能填表能力。<br>
+        &emsp;&emsp;点击模块查看详情，支持新标签页打开完整项目文档。</p>
+      <div class="tags">
+        <span class="tag">内容运营</span>
+        <span class="tag">数据复盘</span>
+        <span class="tag">增长漏斗</span>
+        <span class="tag">Python · pandas</span>
+        <span class="tag">KMeans · PyQt5</span>
+        <span class="tag">ECharts</span>
+        <span class="tag">Spring Boot 3</span>
+        <span class="tag">Vue 3 · RAG</span>
+        <span class="tag">RBAC 三角色</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>2968.9 万</b><span>内容累计播放（条均 6.63 万）</span></div>
+        <div class="kpi"><b>22.5%</b><span>10 万+ 爆款率（101 / 526 条）</span></div>
+        <div class="kpi"><b>6,000 / 200</b><span>工具演示数据：订单 / 客户，销售额 ¥2,639,059</span></div>
+        <div class="kpi"><b>0.428</b><span>电商工具轮廓系数（6 群）；另一测试集 0.244</span></div>
+        <div class="kpi"><b>392,691</b><span>真实零售清洗有效行（源自 541,909）</span></div>
+        <div class="kpi"><b>101 个</b><span>政务系统 REST 接口 · 31 个页面</span></div>
+      </div>
+    </div>
+
+    <section id="modules">
+      <h2 class="section-title">作品模块</h2>
+      <div class="grid">
+        <article class="card active" data-module="dashboard">
+          <div class="num">MODULE 01</div>
+          <h3>CF 手游垂类账号 · 内容运营与数据增长</h3>
+          <p>锁定赏金令赛季道具、武器强度对比、武器配置方案、版本活动解读四类高频决策场景，把「版本节点 + 决策问题」沉淀为可复用选题模板，支撑近 20 个月稳定周更；以「前 3 秒钩子、单条时长、发布时段」为可控变量做结构对照与复用验证。建立逐条追踪表按题材、时长、时段分组归因，并用「播放 → 主页访问 → 粉丝」漏斗定位最大流失环节，输出爆款与低效内容的结构差异清单和复投建议。</p>
+          <div class="metrics">
+            <span>526 条发布（公开 448）</span><span>10 万+ 101 条</span><span>60 万+ 3 条</span>
+            <span>总互动 27.7 万</span><span>5s 完播 51.2%</span><span>涨粉 3354</span>
+          </div>
+          <div class="stack"><span>选题模板化</span><span>脚本 / 剪辑</span><span>指标归因</span><span>增长漏斗</span><span>ECharts</span></div>
+          <div class="actions">
+            <button class="btn primary" type="button" data-load="dashboard">查看模块</button>
+            <a class="btn" href="dashboard/index.html?fromHub=1" target="_blank" rel="noopener">新窗口打开 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-module="ecom">
+          <div class="num">MODULE 02</div>
+          <h3>电商客户价值分层分析工具（桌面离线版）</h3>
+          <p>把「导入 → 字段识别 → 清洗 → 退款口径 → RFM 分层 → 报告」封装为无服务端、无数据库的离线流水线。9 字段别名库做 NFKC 归一化、内容统计兜底与指纹记忆；消费额取明细「数量乘单价」，退款按客户 + 商品回配原单冲减，极端值缩尾不删行。静态演示按代码真实口径使用「Retail_6000_Order.csv」：6,000 订单 / 200 客户 / ¥2,639,059；K=6 模型包就在这 200 位客户上训练，预测出 6 群、轮廓 0.428 / CH 132，另附另一份 5,000 / 500 测试集的 3 群报告。</p>
+          <div class="metrics">
+            <span>演示集 6,000 订单 / 200 客户</span><span>累计销售额 ¥2,639,059</span>
+            <span>真实零售 541,909 → 392,691 有效行</span><span>退款冲减 509,258 元</span>
+            <span>本数据集 6 群 · 轮廓 0.428</span><span>另一测试集 3 群 · 轮廓 0.244</span>
+          </div>
+          <div class="stack"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>PyQt5</span><span>ECharts</span><span>openpyxl</span></div>
+          <div class="actions">
+            <button class="btn primary" type="button" data-load="ecom">查看模块</button>
+            <a class="btn" href="ecom/index.html?fromHub=1" target="_blank" rel="noopener">新窗口打开 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-module="project">
+          <div class="num">MODULE 03</div>
+          <h3>智能乡镇政务管理系统</h3>
+          <p>Spring Boot 3.4.5 + Vue 3 的前后端分离系统，面向村民、工作人员、管理员三类角色，覆盖农户台账、补贴申诉、公益岗位、矛盾诉求、村务公开等全流程，并按角色做数据权限隔离。落地 RAG 政策问答（引用溯源 + 两级语义缓存）、AI 智能填表、操作日志脱敏与数据驾驶舱；系统全离线运行，AI 推理走本地 Ollama，不依赖云端 API。</p>
+          <div class="metrics">
+            <span>19 个 Controller / 101 个接口</span><span>31 个页面视图</span><span>28 张表定义</span><span>96 个单测</span>
+          </div>
+          <div class="stack"><span>Spring Boot</span><span>Vue 3 · Pinia</span><span>MySQL 8</span><span>Ollama · RAG</span><span>ECharts</span></div>
+          <div class="actions">
+            <button class="btn primary" type="button" data-load="project">查看模块</button>
+            <a class="btn" id="projectOpen" href="town-gov/index.html?fromHub=1#/" target="_blank" rel="noopener">新窗口打开 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stage-section">
+      <div class="stage-head">
+        <div>
+          <h2 id="stageTitle">CF 手游账号 · 作品数据全景看板</h2>
+          <p id="stageDesc">账号成长、活跃趋势、收益结构与爆款复盘一屏查看，内容可独立滚动。</p>
+        </div>
+        <div class="role-switch" id="roleSwitch" hidden>
+          <span>演示身份</span>
+          <button type="button" data-role="villager" class="active">村民</button>
+          <button type="button" data-role="staff">工作人员</button>
+          <button type="button" data-role="admin">管理员</button>
+        </div>
+      </div>
+      <div class="frame-shell">
+        <iframe id="stage" title="作品模块预览" src="dashboard/index.html" loading="lazy"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    var frame = document.getElementById('stage')
+    var titleEl = document.getElementById('stageTitle')
+    var descEl = document.getElementById('stageDesc')
+    var roleSwitch = document.getElementById('roleSwitch')
+    var projectOpen = document.getElementById('projectOpen')
+    var cards = document.querySelectorAll('.card[data-module]')
+    var roleButtons = document.querySelectorAll('#roleSwitch button[data-role]')
+    var currentRole = 'villager'
+
+    var modules = {
+      dashboard: {
+        title: 'CF 手游账号 · 作品数据全景看板',
+        desc: '账号成长、活跃趋势、收益结构与爆款复盘一屏查看，内容可独立滚动。',
+        src: 'dashboard/index.html'
+      },
+      ecom: {
+        title: '电商客户价值分层分析工具 · 桌面离线版',
+        desc: '静态演示：四个页面、口径面板、分群明细与六图离线报告，可切换查看。',
+        src: 'ecom/index.html'
+      }
+    }
+
+    function projectSrc(role) {
+      var hash = role === 'admin' ? '#/admin/dash' : (role === 'staff' ? '#/staff/dash' : '#/')
+      return 'town-gov/index.html?role=' + role + hash
+    }
+
+    function setActiveCard(key) {
+      cards.forEach(function (card) {
+        card.classList.toggle('active', card.getAttribute('data-module') === key)
+      })
+    }
+
+    function loadModule(key, role) {
+      if (key === 'project') {
+        currentRole = role || currentRole || 'villager'
+        var src = projectSrc(currentRole)
+        titleEl.textContent = '智能乡镇政务管理系统 · ' + ({ villager: '村民端', staff: '工作人员后台', admin: '管理员后台' }[currentRole])
+        descEl.textContent = '静态演示版：可切换三类身份，查看业务功能与数据驾驶舱。'
+        roleSwitch.hidden = false
+        projectOpen.href = src
+        frame.src = src
+        roleButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-role') === currentRole)
+        })
+      } else {
+        var m = modules[key] || modules.dashboard
+        titleEl.textContent = m.title
+        descEl.textContent = m.desc
+        roleSwitch.hidden = true
+        frame.src = m.src
+      }
+      setActiveCard(key)
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a') || e.target.closest('button')) return
+        loadModule(card.getAttribute('data-module'))
+      })
+    })
+
+    document.querySelectorAll('[data-load]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        loadModule(btn.getAttribute('data-load'))
+        document.getElementById('stage-section').scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    })
+
+    roleButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        loadModule('project', btn.getAttribute('data-role'))
+      })
+    })
+
+    function fromHash() {
+      var h = window.location.hash.replace('#', '')
+      if (h === 'project' || h === 'project-villager') return ['project', 'villager']
+      if (h === 'project-staff') return ['project', 'staff']
+      if (h === 'project-admin') return ['project', 'admin']
+      if (h === 'ecom') return ['ecom']
+      return null
+    }
+
+    window.addEventListener('hashchange', function () {
+      var target = fromHash()
+      if (target) loadModule(target[0], target[1])
+    })
+
+    var initial = fromHash()
+    if (initial) loadModule(initial[0], initial[1])
+  </script>
+</body>
+</html>
