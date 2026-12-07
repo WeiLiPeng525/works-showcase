@@ -418,7 +418,7 @@ function log(msg){
   logView.textContent += '[' + t + '] ' + msg + '\n';
   logView.scrollTop = logView.scrollHeight;
 }
-log('作品列表导出.xlsx 已载入：526 条作品（公开 448）');
+log('穿越火线枪战王者运营数据.xlsx 已载入：526 条作品（公开 448）');
 log('本地指标已计算：累计播放 29,688,982，完播率 25.8%');
 log('看板已按当前作品数据重建：_dashboard_view.html');
 log('当前大模型分析结果：作品复盘报告_20261207_1406.html（生成于 2026-12-07 13:55:52）');
@@ -501,7 +501,7 @@ function runAnalysis(){
 }
 document.getElementById('btnRun').addEventListener('click', runAnalysis);
 document.getElementById('btnImport').addEventListener('click', function(){
-  log('导入作品数据：作品列表导出.xlsx（526 条，公开 448）');
+  log('导入作品数据：穿越火线枪战王者运营数据.xlsx（526 条，公开 448）');
   log('KPI 已刷新；点击「开始分析」生成六块复盘。');
 });
 document.getElementById('btnStop').addEventListener('click', function(){
@@ -547,14 +547,14 @@ document.getElementById('btnFull').addEventListener('click', function(){
 document.getElementById('btnExport').addEventListener('click', function(){
   var style = 'h1{font-size:20px;color:#0F172A} h2{font-size:16px;color:#1E293B}table{border-collapse:collapse} td,th{border:1px solid #E6ECF5;padding:5px 9px}blockquote{color:#64748B}';
   var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>作品数据复盘报告</title><style>' + style + '</style></head><body>' +
-    '<h1>作品数据复盘报告</h1><p>数据文件：作品列表导出.xlsx ｜ 526 条（公开 448）｜ 区间 2024-06-27 ~ 2025-12-29</p>';
+    '<h1>作品数据复盘报告</h1><p>数据文件：穿越火线枪战王者运营数据.xlsx ｜ 526 条（公开 448）｜ 区间 2024-06-27 ~ 2025-12-29</p>';
   Object.keys(PAYLOAD).forEach(function(k){ html += '<h2>' + PAYLOAD[k].title + '</h2>' + PAYLOAD[k].html; });
   html += '</body></html>';
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
-  a.download = '作品复盘报告_作品列表导出.html'; a.click();
+  a.download = '作品复盘报告_穿越火线枪战王者运营数据.html'; a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
-  log('报告已导出：作品复盘报告_作品列表导出.html');
+  log('报告已导出：作品复盘报告_穿越火线枪战王者运营数据.html');
 });
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
