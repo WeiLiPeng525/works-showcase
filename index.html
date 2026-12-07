@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>作品汇总｜内容增长｜数据建模｜全栈开发</title>
-  <meta name="description" content="汇总三项代表性项目：垂类账号内容运营与数据增长（526 条作品、2968.9 万播放）、电商客户价值分层分析工具（桌面离线版，RFM+KMeans 聚类分群）、智能乡镇政务管理系统（RAG 政策问答、AI 智能填表），点击模块查看详情。">
-  <meta property="og:title" content="作品汇总｜内容增长｜数据建模｜全栈开发">
-  <meta property="og:description" content="汇总三项代表性项目：垂类账号内容运营、电商客户价值分层分析工具、智能乡镇政务管理系统，点击模块查看详情。">
+  <title>作品汇总｜运营数据工作台 v3.1｜大模型应用｜数据可视化｜前后端独立开发</title>
+  <meta name="description" content="运营数据工作台 v3.1：PyQt5 + QWebEngine + ECharts 离线桌面工具，整合大模型内容复盘 / 作品全景看板 / 电商客户分层三模块；模型只接收本地事实包，六块并行分析 + 数字回查，断网自动降级。526 条真实作品累计播放 2,968.9 万。另附 Spring Boot 3 + Vue 3 智能乡镇政务管理系统。">
+  <meta property="og:title" content="作品汇总｜运营数据工作台 v3.1｜大模型应用｜数据可视化｜前后端独立开发">
+  <meta property="og:description" content="运营数据工作台 v3.1：大模型应用 + 数据可视化 + 前后端独立开发。三模块离线一体，526 条真实作品看板与六块 DeepSeek 复盘。">
   <meta property="og:image" content="assets/town-gov-preview.png">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E">
@@ -113,74 +113,71 @@
 
   <main class="wrap">
     <div class="hero">
-      <h1>内容增长｜数据建模｜全栈开发</h1>
-      <p>汇总三项代表性项目：<br>
-        垂类账号｜内容运营 &amp; 数据增长<br>
-        &emsp;&emsp;独立闭环运营：从选题规划、脚本撰写、视频剪辑、上线发布到数据复盘全流程自主落地。持续运营近 20 个月、稳定周更，共产出 526 条作品，累计播放 2968.9 万。<br>
-        电商客户价值分层分析工具 v3.1（桌面离线版）<br>
-        &emsp;&emsp;v3.1 三模块离线工作台（大模型分析 / 作品全景看板 / 电商客户分析）；客户分析封装端侧离线可复现管线，包含字段自动识别、退款规则对齐与数据清洗、RFM+KMeans 聚类分群、分析报告一键导出。<br>
-        智能乡镇政务管理系统<br>
-        &emsp;&emsp;多角色权限设计（村民 / 工作人员 / 管理员），覆盖农户台账、补贴申诉等政务业务；集成 RAG 政策问答、AI 智能填表能力。<br>
+      <h1>运营数据工作台 v3.1｜大模型应用｜数据可视化｜前后端独立开发</h1>
+      <p><b style="font-weight:600;color:var(--ink)">运营数据工作台 v3.1</b>，基于 PyQt5 + QWebEngine + ECharts，把「大模型内容复盘 / 作品全景看板 / 电商客户分层」三个模块整合在同一界面。原始数据不出本机，模型只接收本地算好的汇总事实包；断网或未配置 Key 时自动退回本地摘要，功能不中断。<br>
+        &emsp;&emsp;<b style="font-weight:600;color:var(--ink)">大模型复盘</b>：流量、内容、受众、漏斗、评论、动作六块任务线程池并行，按推理强度分配 DeepSeek flash / pro，temperature 固定 0.3 保证同一份数据输出可复现；输出侧做数字回查，拦截模型编造的比率；结果一键导出 Markdown 与单文件 HTML。<br>
+        &emsp;&emsp;<b style="font-weight:600;color:var(--ink)">作品看板</b>：已用本人穿越火线枪战王者垂类账号的真实导出数据重建——526 条作品、448 条公开，累计播放 2,968.9 万，公开作品篇均 6.63 万，10 万 + 播放 101 条，完播 25.8%、5s 完播 51.2%，2024.06–2025.12 累计涨粉 3,354。看板中账号信息、日期区间、明细与洞察结论全部数据驱动，换一份导出表即生效。<br>
+        &emsp;&emsp;<b style="font-weight:600;color:var(--ink)">电商客户分层</b>：字段自动识别 + 退款口径对齐 + RFM/KMeans 聚类全链路，5,000 行订单、500 客户分出 3 群，轮廓系数 0.3686，核心客群以 35% 人数贡献 48.8% 销售额。<br>
+        另附<b style="font-weight:600;color:var(--ink)">智能乡镇政务管理系统</b>：Spring Boot 3 + Vue 3 前后端分离，RBAC 三角色权限，集成 RAG 政策问答与 AI 智能填表。<br>
         &emsp;&emsp;点击模块查看详情，支持新标签页打开完整项目文档。</p>
       <div class="tags">
-        <span class="tag">内容运营</span>
-        <span class="tag">数据复盘</span>
-        <span class="tag">增长漏斗</span>
-        <span class="tag">Python · pandas</span>
-        <span class="tag">KMeans · PyQt5</span>
-        <span class="tag">ECharts</span>
+        <span class="tag">大模型应用</span>
+        <span class="tag">数据可视化</span>
+        <span class="tag">前后端独立开发</span>
+        <span class="tag">PyQt5 · QWebEngine · ECharts</span>
+        <span class="tag">DeepSeek flash / pro</span>
+        <span class="tag">线程池并行 · 数字回查</span>
+        <span class="tag">本地事实包 · 断网可用</span>
         <span class="tag">Spring Boot 3</span>
         <span class="tag">Vue 3 · RAG</span>
         <span class="tag">RBAC 三角色</span>
       </div>
       <div class="kpis">
-        <div class="kpi"><b>2968.9 万</b><span>内容累计播放（条均 6.63 万）</span></div>
-        <div class="kpi"><b>22.5%</b><span>10 万+ 爆款率（101 / 526 条）</span></div>
-        <div class="kpi"><b>6,000 / 200</b><span>工具演示数据：订单 / 客户，销售额 ¥2,639,059</span></div>
-        <div class="kpi"><b>0.428</b><span>电商工具轮廓系数（6 群）；另一测试集 0.244</span></div>
-        <div class="kpi"><b>392,691</b><span>真实零售清洗有效行（源自 541,909）</span></div>
-        <div class="kpi"><b>101 个</b><span>政务系统 REST 接口 · 31 个页面</span></div>
+        <div class="kpi"><b>2,968.9 万</b><span>526 条作品累计播放（448 条公开）</span></div>
+        <div class="kpi"><b>101 条</b><span>10 万+ 爆款，占公开作品 22.5%</span></div>
+        <div class="kpi"><b>6.63 万</b><span>公开作品篇均播放（中位 3.33 万）</span></div>
+        <div class="kpi"><b>51.2%</b><span>5s 完播率（完播率 25.8%）</span></div>
+        <div class="kpi"><b>3,354</b><span>18 个月账号累计涨粉</span></div>
+        <div class="kpi"><b>5,000 / 500</b><span>电商模块：订单 / 客户 · K=3 轮廓 0.3686</span></div>
       </div>
     </div>
 
     <section id="modules">
       <h2 class="section-title">作品模块</h2>
       <div class="grid">
-        <article class="card active" data-module="dashboard">
+        <article class="card active" data-module="tool">
           <div class="num">MODULE 01</div>
-          <h3>CF 手游垂类账号 · 内容运营与数据增长</h3>
-          <p>锁定赏金令赛季道具、武器强度对比、武器配置方案、版本活动解读四类高频决策场景，把「版本节点 + 决策问题」沉淀为可复用选题模板，支撑近 20 个月稳定周更；以「前 3 秒钩子、单条时长、发布时段」为可控变量做结构对照与复用验证。建立逐条追踪表按题材、时长、时段分组归因，并用「播放 → 主页访问 → 粉丝」漏斗定位最大流失环节，输出爆款与低效内容的结构差异清单和复投建议。</p>
+          <h3>运营数据工作台 v3.1 · 工具界面演示</h3>
+          <p>基于 PyQt5 + QWebEngine + ECharts，把「大模型内容复盘 / 作品全景看板 / 电商客户分层」三个模块整合在同一界面。原始数据不出本机，模型只接收本地算好的汇总事实包；断网或未配置 Key 时自动退回本地摘要，功能不中断。<br>① 大模型复盘：流量、内容、受众、漏斗、评论、动作六块任务线程池并行，按推理强度分配 DeepSeek flash / pro，temperature 固定 0.3 保证同一份数据输出可复现；输出侧做数字回查，拦截模型编造的比率；结果一键导出 Markdown 与单文件 HTML。<br>② 作品看板：账号信息、日期区间、明细与洞察结论全部数据驱动，换一份导出表即生效。③ 电商客户分层：字段自动识别 + 退款口径对齐 + RFM/KMeans 聚类全链路，5,000 行订单、500 客户分出 3 群，轮廓系数 0.3686，核心客群以 35% 人数贡献 48.8% 销售额。<br>演示页由源码直接生成：样式取自 app_main.py 的 QSS，图标由代码里的绘制指令转成 SVG，六块复盘直接展示当前工具导出的 DeepSeek 分析结果。</p>
           <div class="metrics">
-            <span>526 条发布（公开 448）</span><span>10 万+ 101 条</span><span>60 万+ 3 条</span>
-            <span>总互动 27.7 万</span><span>5s 完播 51.2%</span><span>涨粉 3354</span>
+            <span>三模块 · 同一工作台</span><span>六块并行 · 数字回查</span>
+            <span>526 条真实作品数据</span><span>8 图看板 · 明细表</span>
+            <span>5,000 订单 / 500 客户 · K=3</span><span>断网可用 · 单文件报告</span>
           </div>
-          <div class="stack"><span>选题模板化</span><span>脚本 / 剪辑</span><span>指标归因</span><span>增长漏斗</span><span>ECharts</span></div>
+          <div class="stack"><span>PyQt5</span><span>QWebEngine</span><span>Python · pandas</span><span>scikit-learn</span><span>DeepSeek</span><span>ECharts</span></div>
+          <div class="actions">
+            <button class="btn primary" type="button" data-load="tool">查看工具</button>
+            <a class="btn" href="tool/index.html?fromHub=1" target="_blank" rel="noopener">新窗口打开 ↗</a>
+          </div>
+        </article>
+        <article class="card" data-module="dashboard">
+          <div class="num">MODULE 02</div>
+          <h3>作品全景看板 · 526 条真实作品数据</h3>
+          <p>已用本人穿越火线枪战王者垂类账号的真实导出数据重建——526 条作品、448 条公开，累计播放 2,968.9 万，公开作品篇均 6.63 万，10 万 + 播放 101 条，完播 25.8%、5s 完播 51.2%，2024.06–2025.12 累计涨粉 3,354。看板中账号信息、日期区间、明细与洞察结论全部数据驱动，换一份导出表即生效；8 张图表 + 作品明细随导入数据自动重建，支持全屏观看。</p>
+          <div class="metrics">
+            <span>526 条发布（公开 448）</span><span>10 万+ 101 条</span><span>100 万+ 1 条</span>
+            <span>累计涨粉 3,354</span><span>5s 完播 51.2%</span><span>篇均播放 6.63 万</span>
+          </div>
+          <div class="stack"><span>8 图联动</span><span>逐条明细</span><span>数据重建</span><span>全屏观看</span><span>ECharts</span></div>
           <div class="actions">
             <button class="btn primary" type="button" data-load="dashboard">查看模块</button>
             <a class="btn" href="dashboard/index.html?fromHub=1" target="_blank" rel="noopener">新窗口打开 ↗</a>
           </div>
         </article>
-
-        <article class="card" data-module="ecom">
-          <div class="num">MODULE 02</div>
-          <h3>电商客户价值分层分析工具 v3.1（桌面离线版）</h3>
-          <p>v3.1 三模块离线工作台（大模型内容复盘 / 作品全景看板 / 电商客户分析），其中客户分层把「导入 → 字段识别 → 清洗 → 退款口径 → RFM 分层 → 报告」封装为无服务端、无数据库的离线流水线。9 字段别名库做 NFKC 归一化、内容统计兜底与指纹记忆；消费额取明细「数量乘单价」，退款按客户 + 商品回配原单冲减，极端值缩尾不删行。静态演示按代码真实口径使用「Retail_6000_Order.csv」：6,000 订单 / 200 客户 / ¥2,639,059；K=6 模型包就在这 200 位客户上训练，预测出 6 群、轮廓 0.428 / CH 132，另附另一份 5,000 / 500 测试集的 3 群报告。</p>
-          <div class="metrics">
-            <span>演示集 6,000 订单 / 200 客户</span><span>累计销售额 ¥2,639,059</span>
-            <span>真实零售 541,909 → 392,691 有效行</span><span>退款冲减 509,258 元</span>
-            <span>本数据集 6 群 · 轮廓 0.428</span><span>另一测试集 3 群 · 轮廓 0.244</span>
-          </div>
-          <div class="stack"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>PyQt5</span><span>ECharts</span><span>openpyxl</span></div>
-          <div class="actions">
-            <button class="btn primary" type="button" data-load="ecom">查看模块</button>
-            <a class="btn" href="ecom/index.html?fromHub=1" target="_blank" rel="noopener">新窗口打开 ↗</a>
-          </div>
-        </article>
-
         <article class="card" data-module="project">
           <div class="num">MODULE 03</div>
           <h3>智能乡镇政务管理系统</h3>
-          <p>Spring Boot 3.4.5 + Vue 3 的前后端分离系统，面向村民、工作人员、管理员三类角色，覆盖农户台账、补贴申诉、公益岗位、矛盾诉求、村务公开等全流程，并按角色做数据权限隔离。落地 RAG 政策问答（引用溯源 + 两级语义缓存）、AI 智能填表、操作日志脱敏与数据驾驶舱；系统全离线运行，AI 推理走本地 Ollama，不依赖云端 API。</p>
+          <p>Spring Boot 3 + Vue 3 前后端分离，RBAC 三角色权限（村民 / 工作人员 / 管理员），覆盖农户台账、补贴申诉、公益岗位、矛盾诉求、村务公开等全流程并按角色做数据权限隔离。集成 RAG 政策问答（引用溯源 + 两级语义缓存）与 AI 智能填表，另有操作日志脱敏与数据驾驶舱；系统全离线运行，AI 推理走本地 Ollama，不依赖云端 API。</p>
           <div class="metrics">
             <span>19 个 Controller / 101 个接口</span><span>31 个页面视图</span><span>28 张表定义</span><span>96 个单测</span>
           </div>
@@ -196,8 +193,8 @@
     <section id="stage-section">
       <div class="stage-head">
         <div>
-          <h2 id="stageTitle">CF 手游账号 · 作品数据全景看板</h2>
-          <p id="stageDesc">账号成长、活跃趋势、收益结构与爆款复盘一屏查看，内容可独立滚动。</p>
+          <h2 id="stageTitle">运营数据工作台 v3.1 · 工具界面演示</h2>
+          <p id="stageDesc">源码生成演示：样式/图标取自工具代码，KPI 由 526 条真实作品算出，六块复盘展示当前工具导出的 DeepSeek 分析结果；支持三模块切换、运行日志与报告导出。</p>
         </div>
         <div class="role-switch" id="roleSwitch" hidden>
           <span>演示身份</span>
@@ -207,7 +204,7 @@
         </div>
       </div>
       <div class="frame-shell">
-        <iframe id="stage" title="作品模块预览" src="dashboard/index.html" loading="lazy"></iframe>
+        <iframe id="stage" title="作品模块预览" src="tool/index.html" loading="lazy"></iframe>
       </div>
     </section>
 
@@ -224,14 +221,19 @@
     var currentRole = 'villager'
 
     var modules = {
+      tool: {
+        title: '运营数据工作台 v3.1 · 工具界面演示',
+        desc: '源码生成演示：样式/图标来自 app_main.py，数据来自 work_analysis.py；三模块切换、六块复盘、日志与报告导出。',
+        src: 'tool/index.html'
+      },
       dashboard: {
-        title: 'CF 手游账号 · 作品数据全景看板',
-        desc: 'v3.1 看板：8 张图表 + 作品明细随导入数据重建，支持全屏观看，内容可独立滚动。',
+        title: '作品数据全景看板 · v3.1 看板模块',
+        desc: '基于 526 条真实作品数据：8 张图表 + 明细表随数据重建，支持全屏观看，内容可独立滚动。',
         src: 'dashboard/index.html'
       },
       ecom: {
-        title: '电商客户价值分层分析工具 v3.1 · 桌面离线版',
-        desc: 'v3.1 三模块工作台的电商分析演示：四个页面、口径面板、分群明细与新版六图报告，可切换查看。',
+        title: '运营数据工作台 v3.1 · 三模块离线分析工具',
+        desc: '大模型应用 + 数据可视化 + 前后端独立开发：三模块离线一体，六块并行复盘、数据驱动看板、RFM/KMeans 客户分层。',
         src: 'ecom/index.html'
       }
     }
@@ -294,6 +296,7 @@
       if (h === 'project' || h === 'project-villager') return ['project', 'villager']
       if (h === 'project-staff') return ['project', 'staff']
       if (h === 'project-admin') return ['project', 'admin']
+      if (h === 'tool' || h === 'llm') return ['tool']
       if (h === 'ecom') return ['ecom']
       return null
     }

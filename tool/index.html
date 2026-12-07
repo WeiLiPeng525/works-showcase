@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运营数据工作台 v3.1 · 源码生成演示</title>
+<!-- 由 e-com/code/app_main.py 的 QSS 与图标绘制代码、work_analysis.py 的计算结果自动生成 -->
+<style>
+  * { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", "Noto Sans SC", sans-serif; }
+  body { color: #334155; }
+  .app { background: #F4F7FC; }
+  .card { background: #FFFFFF; border: 1px solid #E3EAF4; border-radius: 14px; }
+  .sidebar { background: #FFFFFF; border: 1px solid #E3EAF4; border-radius: 16px; }
+  .subnav { background: #F7FAFF; border: 1px solid #EBF1FA; border-radius: 10px; }
+  .vdivider { background: #E6ECF5; border: none; }
+  .dash-frame { background: #0B0F1A; border: 1px solid #1E2637; border-radius: 16px; }
+  .dialog-section { background: #FFFFFF; border: 1px solid #E6ECF5; border-radius: 10px; }
+  .stacked { background: transparent; }
+  .scroll-area { background: transparent; border: none; }
+  .brand-name { font-size: 16px; font-weight: 700; color: #0F172A; }
+  .brand-sub { font-size: 10px; color: #64748B; }
+  .nav-caption { font-size: 10px; font-weight: 700; color: #64748B; }
+  .title { font-size: 20px; font-weight: 700; color: #0F172A; }
+  .sub-title { font-size: 12px; color: #5B6B82; }
+  .section-title { font-size: 14px; font-weight: 700; color: #0F172A; }
+  .section-note { font-size: 12px; color: #5B6B82; }
+  .kpi-cap { font-size: 12px; color: #5B6B82; }
+  .kpi-val { font-size: 24px; font-weight: 700; color: #0F172A; }
+  .kpi-note { font-size: 11px; color: #64748B; }
+  .empty-title { font-size: 13px; font-weight: 600; color: #475569; }
+  .empty-hint { font-size: 12px; color: #64748B; }
+  .tag { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; border-radius: 8px; padding: 2px 8px; font-size: 10px; }
+  .dash-source { color: #8B9AB3; font-size: 12px; background: transparent; }
+  .status-idle { font-size: 11px; color: #64748B; }
+  .status-busy { font-size: 11px; color: #B45309; font-weight: 600; }
+  .status-ok { font-size: 11px; color: #047857; font-weight: 600; }
+  .status-error { font-size: 11px; color: #B91C1C; font-weight: 600; }
+  .chip-ok { background: #ECFDF5; color: #047857; border: 1px solid #D1FAE5; border-radius: 10px; padding: 4px 8px; font-size: 11px; }
+  .chip-idle { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; border-radius: 10px; padding: 4px 8px; font-size: 11px; }
+  .chip-busy { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; border-radius: 10px; padding: 4px 8px; font-size: 11px; }
+  .chip-error { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; border-radius: 10px; padding: 4px 8px; font-size: 11px; }
+  .btn.primary { background: #1E40AF; color: #FFFFFF; border: 1px solid #1E40AF; border-radius: 9px; padding: 7px 14px; font-size: 13px; font-weight: 600; }
+  .btn.primary:hover { background: #1E3A8A; border-color: #1E3A8A; }
+  .btn.primary:active { background: #172554; border-color: #172554; }
+  .btn.primary:disabled { background: #E2E8F0; border-color: #E2E8F0; color: #94A3B8; }
+  .btn.primary:focus { border-color: #93C5FD; }
+  .btn.ghost { background: #FFFFFF; color: #334155; border: 1px solid #94A3B8; border-radius: 9px; padding: 7px 12px; font-size: 13px; }
+  .btn.ghost:hover { background: #F6F9FF; border-color: #1E40AF; color: #1E40AF; }
+  .btn.ghost:active { background: #EDF3FF; }
+  .btn.ghost:disabled { background: #F8FAFC; border-color: #E2E8F0; color: #94A3B8; }
+  .btn.ghost:focus { border-color: #1E40AF; }
+  .btn.danger { background: #FFFFFF; color: #B91C1C; border: 1px solid #F87171; border-radius: 9px; padding: 7px 12px; font-size: 13px; }
+  .btn.danger:hover { background: #FEF2F2; border-color: #DC2626; }
+  .btn.danger:disabled { background: #F8FAFC; border-color: #E2E8F0; color: #94A3B8; }
+  .btn.danger:focus { border-color: #B91C1C; }
+  .mini { background: transparent; color: #64748B; border: 1px solid transparent; border-radius: 6px; padding: 4px 8px; font-size: 11px; }
+  .mini:hover { background: #F1F5F9; color: #1E40AF; }
+  .mini:active { background: #E2E8F0; }
+  .mini:focus { border-color: #1E40AF; }
+  .page-btn { background: #FFFFFF; color: #475569; border: 1px solid #94A3B8; border-radius: 7px; padding: 5px 12px; font-size: 12px; }
+  .page-btn:hover { border-color: #1E40AF; color: #1E40AF; }
+  .page-btn:disabled { color: #A9B5C6; border-color: #E6ECF5; background: #F8FAFC; }
+  .page-btn:focus { border-color: #1E40AF; }
+  .nav { background: transparent; color: #4A5A70; border: 1px solid transparent; border-radius: 8px; padding: 9px 10px; text-align: left; font-size: 13px; }
+  .nav:hover { background: #F2F6FD; color: #1E40AF; }
+  .nav.active { background: #EDF3FF; color: #1E40AF; font-weight: 600; border-color: #DCE8FF; }
+  .nav:focus { border-color: #1E40AF; }
+  .subnav .nav { font-size: 12px; padding: 7px 10px; border-radius: 7px; }
+  .subnav .nav.active { background: #FFFFFF; color: #1E40AF; border-color: #DCE8FF; }
+  .dash-btn { background: #1B2233; color: #DCE6F5; border: 1px solid #2C3648; border-radius: 7px; padding: 6px 16px; font-size: 12px; }
+  .dash-btn:hover { background: #263149; color: #FFFFFF; border-color: #3C4A6B; }
+  .dash-btn:active { background: #151B29; }
+  .dash-btn:focus { border-color: #3B82F6; }
+  table { background: #FFFFFF; border: 1px solid #E9EFF7; border-radius: 10px; font-size: 12px; color: #334155; }
+  td { padding: 0 4px; border-bottom: 1px solid #F1F5F9; }
+  td:hover { background: #F5F9FF; }
+  td.selected { background: #EDF3FF; color: #1E3A8A; }
+  th { background: #F7FAFE; color: #475569; border: none; border-bottom: 1px solid #E6ECF5; padding: 8px 6px; font-weight: 600; font-size: 12px; }
+  th.corner { background: #F7FAFE; border: none; }
+  .log-view { background: #F8FAFD; border: 1px solid #E6ECF5; border-radius: 10px; color: #334155; font-family: "Consolas", "Microsoft YaHei UI"; font-size: 12px; padding: 8px; }
+  .text-browser { background: #FFFFFF; border: none; }
+  .menu { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px; outline: none; }
+  .menu .item { min-height: 26px; padding: 2px 6px; }
+  .progress { background: #E6ECF5; border: none; border-radius: 2px; min-height: 4px; max-height: 4px; }
+  .progress > i { background: #1E40AF; border-radius: 2px; }
+  .scrollbar::-webkit-scrollbar { background: transparent; width: 9px; margin: 2px 0; }
+  .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; min-height: 32px; }
+  .scrollbar::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  .scrollbar::-webkit-scrollbar-horizontal { background: transparent; height: 9px; margin: 0 2px; }
+  .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; min-width: 32px; }
+  .scrollbar::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  .tooltip { background: #0F172A; color: #F8FAFC; border: none; border-radius: 6px; padding: 6px 9px; font-size: 12px; }
+  .dialog { background: #F6F8FC; }
+  .dialog-btn { background: #FFFFFF; color: #334155; border: 1px solid #94A3B8; border-radius: 8px; padding: 7px 16px; font-size: 12px; min-width: 64px; }
+  .dialog-btn:hover { border-color: #1E40AF; color: #1E40AF; background: #F6F9FF; }
+  .dialog-btn.default { background: #1E40AF; color: #FFFFFF; border-color: #1E40AF; }
+  .dialog-btn.default:hover { background: #1E3A8A; }
+  .dialog-btn:focus { border-color: #1E40AF; }
+  .msg-btn { background: #FFFFFF; color: #334155; border: 1px solid #94A3B8; border-radius: 8px; padding: 6px 16px; font-size: 12px; min-width: 64px; }
+  .msg-btn:hover { border-color: #1E40AF; color: #1E40AF; }
+  .msg-btn.default { background: #1E40AF; color: #FFFFFF; border-color: #1E40AF; }
+  .msg-btn:focus { border-color: #1E40AF; }
+  .msg-label { color: #334155; font-size: 13px; }
+  /* QSS 无法表达的基础布局（对应 _build_ui / _build_sidebar / _build_main_area 的布局参数） */
+  body{margin:0;background:#F4F7FC}
+  .app{display:flex;gap:12px;padding:16px 16px 12px;min-height:100vh;align-items:stretch}
+  .sidebar{width:212px;min-width:212px;padding:18px 14px 14px;display:flex;flex-direction:column;gap:4px}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .brand-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .brand-logo{width:32px;height:32px;border-radius:8px;background:#1E40AF;color:#fff;display:grid;place-items:center;font-weight:700}
+  .brand-name,.brand-sub{line-height:1.25}
+  .nav-caption{margin:8px 8px 2px;display:block}
+  .nav{display:flex;align-items:center;gap:9px;min-height:38px;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:8px;padding:9px 10px;text-align:left;font-size:13px;color:#4A5A70}
+  .ico{flex:0 0 auto}
+  .subnav{padding:5px;margin-top:2px;display:none}
+  .subnav.show{display:block}
+  .subnav .nav{min-height:30px;font-size:12px;padding:7px 10px}
+  .spacer{flex:1;min-height:24px}
+  .chip-idle,.chip-ok,.chip-busy,.chip-error{display:block;text-align:center;min-height:25px;line-height:25px;border-radius:10px;font-size:11px}
+  .ver{margin-top:10px;padding-left:4px;font-size:10px;color:#64748B}
+  .topbar{display:flex;align-items:center;gap:12px;padding:14px 18px;flex-wrap:wrap}
+  .topbar .left{flex:1;min-width:220px}
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn,.mini,.page-btn,.dash-btn,.dialog-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .btn:disabled{cursor:not-allowed}
+  .vdivider{display:inline-block;width:1px;background:#E6ECF5;flex:0 0 1px}
+  .content{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+  .kpi-strip{display:flex;align-items:center;padding:12px 18px;gap:14px}
+  .kpi-cell{flex:1;min-width:0}
+  .kpi-val{white-space:pre-line;line-height:1.25}
+  .kpi-cap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scroll-area{flex:1;min-height:0;overflow:auto;padding-right:6px}
+  .llm-block{padding:16px 18px 18px;margin-bottom:12px}
+  .block-head{display:flex;align-items:center;gap:9px}
+  .block-head h3{margin:0}
+  .block-head .tag{margin-left:auto}
+  .llm-status{width:92px;text-align:right;white-space:nowrap}
+  .block-body{font-size:12px;line-height:1.75;color:#334155;margin-top:12px}
+  .block-body p{margin:6px 0}.block-body ul{margin:6px 0;padding-left:20px}
+  .block-body table{border-collapse:collapse;width:100%;margin:8px 0}
+  .block-body td,.block-body th{border:1px solid #E6ECF5;padding:5px 9px;font-size:12px}
+  .block-body th{background:#F7FAFE;font-weight:600}
+  .placeholder{color:#64748B}
+  .log-card{height:148px;padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px}
+  .log-head{display:flex;align-items:center;gap:8px}
+  .log-head .grow{flex:1}
+  .log-view{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;font-family:Consolas,"Microsoft YaHei UI",monospace}
+  .progress{display:none;height:4px;border-radius:2px;overflow:hidden}
+  .progress.show{display:block}.progress > i{display:block;height:100%;width:0}
+  .dash-frame{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .dash-bar{display:flex;align-items:center;gap:8px;padding:10px 14px 8px}
+  .dash-bar .grow{flex:1}
+  .dash-web{flex:1;min-height:0;background:#0B0F1A;border-radius:12px;overflow:hidden}
+  .dash-web iframe,.ecom-web iframe{width:100%;height:100%;border:0;display:block}
+  .ecom-web{flex:1;min-height:0;border-radius:12px;overflow:hidden;border:1px solid #E3EAF4;background:#fff}
+  .view{display:none;flex:1;min-height:0;flex-direction:column;gap:12px}
+  .view.active{display:flex}
+  .dialog-mask{position:fixed;inset:0;background:rgba(15,23,42,.3);display:none;place-items:center;z-index:20}
+  .dialog-mask.show{display:grid}
+  .dialog{width:500px;max-width:calc(100vw - 32px)}
+  .dialog label{display:block;font-size:12px;color:#475569;margin:10px 0 4px}
+  .dialog .row{display:flex;align-items:center;gap:8px;margin-top:16px}
+  .dialog h3{margin:0 0 6px}.dialog .tip{margin-bottom:10px}
+  .dialog{max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px 18px}
+  .dialog .grow{flex:1}
+  .input-wrap{position:relative}
+  .input-wrap .input{width:100%;padding-right:34px}
+  .input-wrap .eye{position:absolute;right:3px;top:2px;height:26px;padding:0 5px}
+  .timeout-row{display:flex;align-items:center;gap:8px}
+  .timeout-row .input{width:120px}
+  .timeout-row span{font-size:12px;color:#475569}
+  .test-note{min-height:18px;margin-top:10px;font-size:12px;color:#64748B}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">A</div><div><div class="brand-name">运营数据工作台</div><div class="brand-sub">DESKTOP  ANALYTICS</div></div></div>
+    <span class="nav-caption">工作区</span>
+    <button class="nav active" data-view="0" title="大模型分析 (Ctrl+1)"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C13.2 8.2 15.8 10.8 21 12 C15.8 13.2 13.2 15.8 12 21 C10.8 15.8 8.2 13.2 3 12 C8.2 10.8 10.8 8.2 12 3" fill="none" stroke="currentColor"/><line x1="18.5" y1="3.5" x2="18.5" y2="6.5" stroke="currentColor"/><line x1="17" y1="5" x2="20" y2="5" stroke="currentColor"/></svg>大模型分析</button>
+    <button class="nav" data-view="1" title="作品全景看板 (Ctrl+2)"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="10" height="16" rx="2.5" fill="none" stroke="currentColor"/><rect x="16" y="4" width="4.5" height="7" rx="1.6" fill="none" stroke="currentColor"/><rect x="16" y="13" width="4.5" height="7" rx="1.6" fill="none" stroke="currentColor"/></svg>作品全景看板</button>
+    <button class="nav" data-view="2" title="电商客户分析 (Ctrl+3)"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.0" cy="8.0" rx="3.2" ry="3.2" fill="none" stroke="currentColor"/><path d="M3.5 19 C3.5 14 14.5 14 14.5 19" fill="none" stroke="currentColor"/><ellipse cx="17.2" cy="9.0" rx="2.4" ry="2.4" fill="none" stroke="currentColor"/><path d="M15.6 19 C15.6 15.8 19.2 15.6 20.6 18.4" fill="none" stroke="currentColor"/></svg>电商客户分析</button>
+    <span class="nav-caption" id="subCaption" style="display:none">客户分析</span>
+    <div class="subnav" id="subnav" style="display:none"><button class="nav active" data-page="0"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor"/></svg>数据概览</button>
+      <button class="nav" data-page="1"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9.0" cy="8.0" rx="3.2" ry="3.2" fill="none" stroke="currentColor"/><path d="M3.5 19 C3.5 14 14.5 14 14.5 19" fill="none" stroke="currentColor"/><ellipse cx="17.2" cy="9.0" rx="2.4" ry="2.4" fill="none" stroke="currentColor"/><path d="M15.6 19 C15.6 15.8 19.2 15.6 20.6 18.4" fill="none" stroke="currentColor"/></svg>客户分群</button>
+      <button class="nav" data-page="2"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="3" x2="4" y2="20" stroke="currentColor"/><line x1="4" y1="20" x2="21" y2="20" stroke="currentColor"/><rect x="7.2" y="12.5" width="2.8" height="5.5" rx="1" fill="none" stroke="currentColor"/><rect x="11.8" y="8.5" width="2.8" height="9.5" rx="1" fill="none" stroke="currentColor"/><rect x="16.4" y="4.5" width="2.8" height="13.5" rx="1" fill="none" stroke="currentColor"/></svg>图表分析</button>
+      <button class="nav" data-page="3"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 C13 8 13.8 9.2 18.5 12 C13.8 14.8 13 16 12 20.5 C11 16 10.2 14.8 5.5 12 C10.2 9.2 11 8 12 3.5" fill="none" stroke="currentColor"/></svg>运营洞察</button></div>
+    <div class="spacer"></div>
+    <span class="nav-caption">运行状态</span>
+    <span class="chip-idle" id="chipData">●  订单：未导入</span>
+    <span class="chip-ok" id="chipModel">●  模型：已加载 K=6</span>
+    <span class="chip-idle" id="chipResult">●  分析：未运行</span>
+    <span class="chip-ok" id="chipWork">●  作品 526 · 评 11.3万</span>
+    <span class="chip-ok" id="chipLlm">●  大模型：6 块完成</span>
+    <div class="ver" style="font-size:10px; color:#64748B; padding-left:4px;">v3.1  ·  K-Means + DeepSeek</div>
+  </aside>
+
+  <main class="main">
+    <section class="card topbar">
+      <div class="left"><div class="title" id="pageTitle">作品数据大模型分析</div><div class="sub-title" id="pageSub">本地算指标，模型做归因：六块复盘一次生成</div></div>
+      <div class="bar" id="btnBar">
+        <button class="btn ghost" id="btnImport" title="导入作品数据 (Ctrl+O)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="14" stroke="currentColor"/><path d="M7 9 L12 14 L17 9" fill="none" stroke="currentColor"/><path d="M4 16 L4 20 L20 20 L20 16" fill="none" stroke="currentColor"/></svg>导入作品数据</button>
+        <button class="btn ghost" id="btnRefresh" style="display:none" title="按当前作品数据重建看板 (F5)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.36 16.50 A7.0 7.0 0 1 1 17.36 7.50" fill="none" stroke="currentColor"/><line x1="17.4" y1="7.4" x2="17.4" y2="3.4" stroke="currentColor"/><line x1="17.4" y1="7.4" x2="13.4" y2="7.4" stroke="currentColor"/></svg>刷新看板</button>
+        <span class="vdivider" id="llmDiv" style="height:26px"></span>
+        <button class="btn ghost" id="btnSettings" title="配置 DeepSeek API Key"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7" stroke="currentColor"/><ellipse cx="9.0" cy="7.0" rx="2.2" ry="2.2" fill="#FFFFFF" stroke="currentColor"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor"/><ellipse cx="15.0" cy="12.0" rx="2.2" ry="2.2" fill="#FFFFFF" stroke="currentColor"/><line x1="4" y1="17" x2="20" y2="17" stroke="currentColor"/><ellipse cx="11.0" cy="17.0" rx="2.2" ry="2.2" fill="#FFFFFF" stroke="currentColor"/></svg>模型设置</button>
+        <button class="btn danger" id="btnStop" disabled title="停止未开始的分析块"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2" fill="#B91C1C" stroke="none"/></svg>停止</button>
+        <button class="btn ghost" id="btnExport" title="导出 Markdown 与 HTML 报告 (Ctrl+E)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="14" x2="12" y2="3" stroke="currentColor"/><path d="M7 8 L12 3 L17 8" fill="none" stroke="currentColor"/><path d="M4 16 L4 20 L20 20 L20 16" fill="none" stroke="currentColor"/></svg>导出报告</button>
+        <button class="btn primary" id="btnRun" title="并行生成六块复盘 (Ctrl+R)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 L19 12 L8 19 Z" fill="#FFFFFF" stroke="none"/></svg>开始分析</button>
+      </div>
+      <div class="bar" id="ecomBar" style="display:none">
+        <button class="btn ghost" data-ecom="btnImport" title="导入订单数据 (Ctrl+O)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="14" stroke="currentColor"/><path d="M7 9 L12 14 L17 9" fill="none" stroke="currentColor"/><path d="M4 16 L4 20 L20 20 L20 16" fill="none" stroke="currentColor"/></svg>导入数据</button>
+        <button class="btn ghost" data-ecom="btnParam" title="设置清洗与金额口径"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7" stroke="currentColor"/><ellipse cx="9.0" cy="7.0" rx="2.2" ry="2.2" fill="#FFFFFF" stroke="currentColor"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor"/><ellipse cx="15.0" cy="12.0" rx="2.2" ry="2.2" fill="#FFFFFF" stroke="currentColor"/><line x1="4" y1="17" x2="20" y2="17" stroke="currentColor"/><ellipse cx="11.0" cy="17.0" rx="2.2" ry="2.2" fill="#FFFFFF" stroke="currentColor"/></svg>口径设置</button>
+        <button class="btn ghost" data-ecom="btnModel" title="加载模型包（.pkl）"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="none" stroke="currentColor"/><rect x="10" y="10" width="4" height="4" rx="1" fill="none" stroke="currentColor"/><line x1="9" y1="3" x2="9" y2="7" stroke="currentColor"/><line x1="9" y1="17" x2="9" y2="21" stroke="currentColor"/><line x1="15" y1="3" x2="15" y2="7" stroke="currentColor"/><line x1="15" y1="17" x2="15" y2="21" stroke="currentColor"/><line x1="3" y1="9" x2="7" y2="9" stroke="currentColor"/><line x1="17" y1="9" x2="21" y2="9" stroke="currentColor"/><line x1="3" y1="15" x2="7" y2="15" stroke="currentColor"/><line x1="17" y1="15" x2="21" y2="15" stroke="currentColor"/></svg>加载模型</button>
+        <button class="btn ghost" data-ecom="btnTrain" title="用当前数据重新训练 K-Means"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.36 16.50 A7.0 7.0 0 1 1 17.36 7.50" fill="none" stroke="currentColor"/><line x1="17.4" y1="7.4" x2="17.4" y2="3.4" stroke="currentColor"/><line x1="17.4" y1="7.4" x2="13.4" y2="7.4" stroke="currentColor"/></svg>重新训练</button>
+        <button class="btn ghost" data-ecom="btnExport" title="导出 Excel 与图表网页 (Ctrl+E)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="14" x2="12" y2="3" stroke="currentColor"/><path d="M7 8 L12 3 L17 8" fill="none" stroke="currentColor"/><path d="M4 16 L4 20 L20 20 L20 16" fill="none" stroke="currentColor"/></svg>导出结果</button>
+        <button class="btn primary" data-ecom="btnRun" title="运行客户分群分析 (Ctrl+R)"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 L19 12 L8 19 Z" fill="#FFFFFF" stroke="none"/></svg>运行分析</button>
+      </div>
+    </section>
+
+    <section class="view active" id="viewLlm">
+      <div class="card kpi-strip"><div class="kpi-cell"><div class="kpi-val" style="font-size:17px; font-weight:700; color:#0F172A;">526 / 448</div><div class="kpi-cap" style="font-size:11px; color:#64748B;">作品数 / 公开</div></div>
+      <span class="vdivider" style="height:30px"></span>
+      <div class="kpi-cell"><div class="kpi-val" style="font-size:17px; font-weight:700; color:#0F172A;">29,688,982</div><div class="kpi-cap" style="font-size:11px; color:#64748B;">累计播放</div></div>
+      <span class="vdivider" style="height:30px"></span>
+      <div class="kpi-cell"><div class="kpi-val" style="font-size:17px; font-weight:700; color:#0F172A;">25.8%</div><div class="kpi-cap" style="font-size:11px; color:#64748B;">完播率</div></div>
+      <span class="vdivider" style="height:30px"></span>
+      <div class="kpi-cell"><div class="kpi-val" style="font-size:17px; font-weight:700; color:#0F172A;">0.53%</div><div class="kpi-cap" style="font-size:11px; color:#64748B;">主页访问率</div></div>
+      <span class="vdivider" style="height:30px"></span>
+      <div class="kpi-cell"><div class="kpi-val" style="font-size:17px; font-weight:700; color:#0F172A;">1.13</div><div class="kpi-cap" style="font-size:11px; color:#64748B;">万播涨粉</div></div>
+      <span class="vdivider" style="height:30px"></span>
+      <div class="kpi-cell"><div class="kpi-val" style="font-size:17px; font-weight:700; color:#0F172A;">2024-06-27 ~
+2025-12-29</div><div class="kpi-cap" style="font-size:11px; color:#64748B;">数据区间</div></div></div>
+      <div class="progress" id="progress"><i></i></div>
+      <div class="scroll-area scrollbar">
+      <article class="card llm-block" id="block-traffic">
+        <div class="block-head">
+          <span class="block-idx" style="background:#EDF3FF; color:#1E40AF; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700;">01</span>
+          <h3 style="font-size:15px; font-weight:700; color:#0F172A;">流量健康总结</h3>
+          <span class="tag">deepseek-flash</span>
+          <span class="llm-status status-ok" id="status-traffic">● 完成（8 处待核）</span>
+          <button class="mini" type="button" data-copy="traffic"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="4" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/></svg>复制</button>
+        </div>
+        <div class="block-body" id="body-traffic"><ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">首屏整体偏弱：5s完播率均值 0.5122，2s跳出率均值 0.2882，即近三成观众在 2 秒内划走（依据：avg_bounce_2s 为 0.2882）。</li>
+<li style="">首屏与播放量的相关性低于内容留存：5s完播率与播放量相关 0.302，2s跳出率为 -0.158（依据：corr 中 5s完播率 为 0.302、2s跳出率 为 -0.158）。</li>
+<li style="">本账号无封面点击率数据（仅 7/448 条有值），首屏能力以上述两指标代替（依据：ctr_coverage 为 7/448）。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">完播率均值 0.2581，平均播放时长 12.36 秒，内容留存是播放量的更强变量（依据：完播率与播放量相关 0.431，平均播放时长相关 0.344）。</li>
+<li style="">完播率随播放量分桶单调上升：&lt;1万 为 0.0958，20万+ 为 0.3572（依据：play_buckets 对应 avg_finish）。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">主力区间是 1-5万，269 条，占公开作品多数（依据：该桶 count 为 269）。</li>
+<li style="">明显掉队的是 &lt;1万，仅 12 条，完播率 0.0958、5s完播率 0.352，均为各桶最低（依据：&lt;1万 桶 avg_finish 为 0.0958、avg_finish_5s 为 0.352）。</li>
+<li style="">20万+ 仅 22 条，但完播率 0.3572 最高（依据：20万+ 桶 avg_finish 为 0.3572）。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">内容行但没分发：2024-10-11《队友:我给你断后…》播放 11754，完播率 0.2685，高于全账号均值 0.2581（依据：该条 finish 为 0.2685，avg_finish 为 0.2581）。</li>
+<li style="">分发了但没留住：2025-03-07《分享一下我的键位以及灵敏度…》播放 262813，完播率仅 0.1647，低于均值 0.2581（依据：该条 finish 为 0.1647）。</li>
+<li style="">分发了但没留住：2025-08-30《限时英雄钥匙即将下架…》播放 170329，完播率 0.1163，为高播放异常中最低（依据：该条 finish 为 0.1163）。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">把 2024-10-11 那条断后视频的标题与封面拆出来，套用到下一条同题材作品上再发一次（依据：该条播放 11754、完播率 0.2685）。</li>
+<li style="">键位灵敏度类选题先写 3 秒内给出结论的开头，再发下一条（依据：该类高播放条完播率 0.1647，低于均值 0.2581）。</li></ul>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;">数字回查：20万、5万、20万、20万 等 8 个数值在事实包中找不到，需人工核对。</p></div>
+      </article>
+      
+      <article class="card llm-block" id="block-content">
+        <div class="block-head">
+          <span class="block-idx" style="background:#EDF3FF; color:#1E40AF; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700;">02</span>
+          <h3 style="font-size:15px; font-weight:700; color:#0F172A;">内容复盘</h3>
+          <span class="tag">deepseek-v4-pro</span>
+          <span class="llm-status status-ok" id="status-content">● 完成（1 处待核）</span>
+          <button class="mini" type="button" data-copy="content"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="4" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/></svg>复制</button>
+        </div>
+        <div class="block-body" id="body-content"><p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">1. 角色/武器名直接入标题，且绑定「兑换/获取/强度」决策语境。</span> top20 中 12 条标题含具体角色或武器名（仲达、孟获、幻神、蔡文昭、步练师、黑鲨等）。「幻神」标签均播放 91316，高于大盘均播放 66270；「仲达」标签均播放 80985；「孟获」标签均播放 72648。标题不是单纯展示，而是「值不值得换」「和 XX 比谁强」这类可站队问题。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">2. 疑问句标题占比高，且多为二选一或反常识设问。</span> top20 中 9 条为疑问句，例如「多少钥匙合成幻神算欧皇呢？」「为什么说 M200 幻神和竞技荣光要优先选择幻神呢？」。这类标题的完播率普遍高于 0.35：前者 0.2844，后者 0.3579，而大盘平均完播率为 0.2581。反常识设问「没想到 AK47-黑鲨比火麒麟和王者之心还厉害吧」完播率 0.3736。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">3. 版本节点词反复出现，蹭赛季更新与返场活动。</span> 「CF手游9周年」标签 count 124，均播放 69902；「cf手游葫芦娃返场」count 39，均播放 83132；「cf手游虹儿登场」count 37，均播放 82167。top 榜中「12月6日全民白嫖背包配置页+万能觉醒石」播放 237276，直接绑定具体日期与活动名。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">1-3min 视频不是「时长拉长但内容密度没跟上」这么简单，而是完播率崩到 0.0806，连 1min 视频的 0.2603 三分之一都不到。</span> 1-3min 视频 avg_finish 为 0.0806，1min 视频为 0.2603，图文为 0.3634。bottom 榜里「我教你玩跳枪！我现在强得可怕！」是 1-3min 视频，完播率 0.0124，播放 10233。这说明观众在前几秒就跑了，不是中后段流失。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">2. 低效内容集中在「个人操作展示」和「怀旧情绪」两类，没有给观众一个明确的「可带走信息」。</span> bottom 榜中「单挑弓箭没怕过」完播率 0.0526，「记忆好像只剩下碎片了」完播率 0.0527，「我没有害怕呀！因为我是一号位！」完播率 0.059。这些标题没有武器强度、兑换建议、点位教学等具体信息点，观众看完不知道能得到什么。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">3. 部分低效内容标题含「我」字开头，把视频做成了个人动态而非内容供给。</span> 「我不敢相信我抽到沙鹰宇航兔兔之后会有多强」完播率 0.1104，「我最喜欢的绿皮AWM怎么把我打得落花流水」完播率 0.2166。这类标题的出发点是创作者自己的体验，不是观众关心的「我该换什么」「我该怎么打」。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">选题 1：仲达 vs 仁德：从零开始第一把赏金令主武器到底换谁？（依据：「仲达」标签均播放 80985，高于大盘 66270；top 榜同题材「从零开始哪一把赏金令主武器最值得兑换呢？仲达和仁德或许是首选」播放 215848，完播率 0.3841）</span></p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">选题 2：幻神合成钥匙数实测：多少把出算欧、多少把算非？（依据：「幻神」标签均播放 91316，高于大盘 66270；top 榜「多少钥匙合成幻神算欧皇呢」播放 330734，完播率 0.2844）</span></p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style="font-weight:600;">选题 3：葫芦娃返场道具兑换优先级：先换角色还是先换武器？（依据：「cf手游葫芦娃返场」标签均播放 83132，高于大盘 66270；top 榜「最强白嫖重狙巴雷特雷神要翻身了？步练师的含金量还在提高」带该标签，播放 229698，完播率 0.3727）</span></p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;">数字回查：200  等 1 个数值在事实包中找不到，需人工核对。</p></div>
+      </article>
+      
+      <article class="card llm-block" id="block-audience">
+        <div class="block-head">
+          <span class="block-idx" style="background:#EDF3FF; color:#1E40AF; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700;">03</span>
+          <h3 style="font-size:15px; font-weight:700; color:#0F172A;">受众响应结构</h3>
+          <span class="tag">deepseek-flash</span>
+          <span class="llm-status status-ok" id="status-audience">● 完成</span>
+          <button class="mini" type="button" data-copy="audience"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="4" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/></svg>复制</button>
+        </div>
+        <div class="block-body" id="body-audience"><ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">1-3min视频的涨粉效率最高（依据：fan_per_10k 为 1.31，高于 1min-视频的 1.17 和 图文的 0.26）。</li>
+<li style="">1min-视频是主页访问的主力（依据：profile_rate 为 0.54，与账号整体 0.53 基本持平，且发布 420 条，是唯一有规模效应的品类）。</li>
+<li style="">1-3min视频主页率略低于 1min-视频（依据：profile_rate 为 0.5，比 1min-视频低 0.04），但涨粉更高，说明看完长视频的人更少、但更愿意关注。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">图文均播放最高（依据：avg 为 94647，高于 1min-视频的 66476 和 1-3min视频的 31686），但主页率最低（依据：profile_rate 为 0.19，仅为 1min-视频 0.54 的三分之一）。</li>
+<li style="">图文涨粉最差（依据：fan_per_10k 为 0.26，是 1min-视频 1.17 的约五分之一）。</li>
+<li style="">图文完播率反而最高（依据：avg_finish 为 0.3634，高于 1min-视频的 0.2603），说明人看完了，但不点主页、不关注。结论：图文带来的是「看完就走」的流量，不是「想认识你」的人。</li>
+<li style="">佐证：播放第三的图文作品（依据：plays 为 687719）主页访问为 0、涨粉为 0。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">12 点和 20 点是发布量最大的两个时段（依据：count 分别为 150 和 125），也是播放总量最高的两个时段（依据：plays 分别为 10475528 和 9436884）。</li>
+<li style="">20 点均播放最高（依据：avg 为 75495，高于 12 点的 69836），说明晚间发布的作品单条表现更好。</li>
+<li style="">8 点发布 48 条、均播放 64088（依据：avg 为 64088），低于 20 点，早间不是高效时段。</li>
+<li style="">周内发布量分布均匀（依据：各天 count 在 60~69 之间），该项无法支撑「哪天人群更活跃」的判断。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">把本周图文发布量从当前节奏压到 0 条，改发 1min-视频（依据：图文 fan_per_10k 仅 0.26）。</li>
+<li style="">明天 20 点档排一条 1-3min视频（依据：该品类 fan_per_10k 为 1.31，全品类最高）。</li></ul>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">以上为内容侧推断，非平台人群画像。</p></div>
+      </article>
+      
+      <article class="card llm-block" id="block-funnel">
+        <div class="block-head">
+          <span class="block-idx" style="background:#EDF3FF; color:#1E40AF; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700;">04</span>
+          <h3 style="font-size:15px; font-weight:700; color:#0F172A;">行为漏斗</h3>
+          <span class="tag">deepseek-v4-pro</span>
+          <span class="llm-status status-ok" id="status-funnel">● 完成（10 处待核）</span>
+          <button class="mini" type="button" data-copy="funnel"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="4" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/></svg>复制</button>
+        </div>
+        <div class="block-body" id="body-funnel"><ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">播放 → 互动：29688982 次播放产生 277042 次互动，转化率 0.93%（依据：inter_rate 为 0.93）。</li>
+<li style="">互动 → 主页访问：277042 次互动带来 156338 次主页访问，转化率 56.43%（依据：156338 ÷ 277042）。</li>
+<li style="">主页访问 → 新增关注：156338 次主页访问带来 3354 个粉丝，转化率 2.15%（依据：3354 ÷ 156338）。</li>
+<li style="">掉得最狠的是「播放 → 互动」这一级：播放到互动只剩 0.93%，而互动到主页还有 56.43%，主页到关注还有 2.15%。第一级直接砍掉 99.07% 的人（依据：100% - 0.93%）。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">大约 190 次播放带来 1 个主页访问（依据：29688982 ÷ 156338 = 189.9）。</li>
+<li style="">大约 8853 次播放带来 1 个粉丝（依据：29688982 ÷ 3354 = 8852.1）。</li>
+<li style="">换句话说，账号平均每 1 万播放只涨 1.13 个粉丝（依据：fan_per_10k 为 1.13）。</li></ul>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">主页访问率最高的单条是「我没看见他什么时候丢有手雷过来呀」，播放 1066319，主页访问 45540，主页访问率 4.27%（依据：45540 ÷ 1066319）。这条完播率 0.4552，远高于账号均值 0.2581。</li>
+<li style="">涨粉最高的也是同一条，带来 465 个粉丝，单条粉丝转化率 0.044%（依据：465 ÷ 1066319），是账号均值 0.01% 的 4.4 倍。</li>
+<li style="">共同点一：完播率明显高于均值。上述两条高转化作品完播率分别为 0.4552 和 0.5365，账号均值为 0.2581（依据：avg_finish 为 0.2581）。</li>
+<li style="">共同点二：都是「1min-视频」类型。该类型主页访问率 0.54%，涨粉率 1.17/万，均高于图文（0.19%、0.26/万）和 1-3min 视频（0.5%、1.31/万）中的图文（依据：genres 中 profile_rate 与 fan_per_10k）。</li>
+<li style="">共同点三：内容带具体武器或角色名，如「手雷」「蔡文昭」「步练师」「仲达」，且标题用问句或反常识句式。但该项无数据支撑标题句式与转化的因果关系，仅从 top 列表标题观察得出。</li></ul>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">本工具只覆盖平台内行为漏斗，终点是主页访问和关注。咨询、私信、下单、成交均无数据（依据：data_gaps 中明确「没有咨询/私信/下单/成交字段」）。如需成交漏斗，必须接入私信或小店数据，否则无法继续往下拆。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;">数字回查：56.43%、2.15%、56.43%、2.15% 等 10 个数值在事实包中找不到，需人工核对。</p></div>
+      </article>
+      
+      <article class="card llm-block" id="block-comment">
+        <div class="block-head">
+          <span class="block-idx" style="background:#EDF3FF; color:#1E40AF; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700;">05</span>
+          <h3 style="font-size:15px; font-weight:700; color:#0F172A;">评论线索</h3>
+          <span class="tag">deepseek-flash</span>
+          <span class="llm-status status-ok" id="status-comment">● 完成</span>
+          <button class="mini" type="button" data-copy="comment"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="4" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/></svg>复制</button>
+        </div>
+        <div class="block-body" id="body-comment"><p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">本块无评论文本（依据：<span style="">data_gaps</span> 标注「导出表只有评论数量，没有评论文本」），只能做评论量异常识别，不能做观点提炼。</p>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">「下个赛季你们就老实了，全民孟获！」评论 3373、播放 375502，比值约 0.90%，为 top20 最高（依据：该条 comment 为 3373、plays 为 375502）。推测为争议型（推测，无文本佐证）。</li>
+<li style="">「赏金令角色最推荐兑换蔡文昭？步练师两百级才两个碎片！」评论 1999、播放 783797，比值约 0.26%（依据：comment 1999、plays 783797）。推测为争议型（推测）。</li>
+<li style="">「12月6日全民白嫖背包配置页+万能觉醒石？」评论 1185、播放 237276，比值约 0.50%（依据：comment 1185、plays 237276）。推测为求助型（推测）。</li>
+<li style="">对照低比值：「分享一下我的键位以及灵敏度」评论 89、播放 262813，比值约 0.03%（依据：comment 89、plays 262813），说明高比值不是普遍现象。</li></ul>
+<ol style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;"><li style="">「我没看见他什么时候丢有手雷过来呀！」评论 3730</li>
+<li style="">「下个赛季你们就老实了，全民孟获！」评论 3373</li>
+<li style="">「赏金令角色最推荐兑换蔡文昭？」评论 1999</li>
+<li style="">「这波赏金令调整有啥说法？全民清空赏金令？」评论 1400</li>
+<li style="">「12月6日全民白嫖背包配置页+万能觉醒石？」评论 1185</li></ol>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">动作：明天逐条读前 50 条评论，记录高频问题原句与出现次数。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">导出评论明细（当前 <span style="">comments_detail</span> 为 null）后，本块可升级为高频问题、痛点、负面反馈提炼。</p></div>
+      </article>
+      
+      <article class="card llm-block" id="block-action">
+        <div class="block-head">
+          <span class="block-idx" style="background:#EDF3FF; color:#1E40AF; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700;">06</span>
+          <h3 style="font-size:15px; font-weight:700; color:#0F172A;">运营动作建议</h3>
+          <span class="tag">deepseek-v4-pro</span>
+          <span class="llm-status status-ok" id="status-action">● 完成（1 处待核）</span>
+          <button class="mini" type="button" data-copy="action"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="4" y="4" width="11.5" height="12" rx="2" fill="none" stroke="currentColor"/></svg>复制</button>
+        </div>
+        <div class="block-body" id="body-action"><p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">下周起不再发布 1-3 分钟视频。该体裁平均完播率为 0.0806，是 1 分钟视频 0.2603 的三分之一不到（依据：1-3min视频 avg_finish 为 0.0806，1min-视频 avg_finish 为 0.2603）。预期影响：整体完播率不再被低效体裁拉低。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">下周所有新视频统一在 20:00 发布。该时段平均播放为 75495，是全天最高（依据：hours 中 h=20 的 avg 为 75495）。预期影响：单条视频初始播放量。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">下周所有内容控制在 1 分钟以内。1 分钟视频平均播放 66476，高于 1-3 分钟视频的 31686（依据：1min-视频 avg 为 66476，1-3min视频 avg 为 31686）。预期影响：单条视频播放量。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">下周不再发布键位、灵敏度、准心类教程。此类内容播放高但完播低，例如「分享一下我的键位以及灵敏度」播放 262813，完播率仅 0.1647（依据：top 中该条 finish 为 0.1647）。预期影响：整体完播率。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">下周图文只发赏金令或武器兑换类内容。图文平均播放 94647，高于 1 分钟视频的 66476（依据：图文 avg 为 94647，1min-视频 avg 为 66476）。预期影响：图文单条播放量。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">以上建议基于 526 条公开作品，数据截至 2025-12-29。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;">数字回查：2025 等 1 个数值在事实包中找不到，需人工核对。</p></div>
+      </article>
+        <section class="card log-card" id="logCard">
+          <div class="log-head"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor"/><path d="M7 9 L10 12 L7 15" fill="none" stroke="currentColor"/><line x1="12" y1="15" x2="17" y2="15" stroke="currentColor"/></svg><span class="section-title">运行日志</span><span class="grow"></span>
+            <button class="mini" id="btnClearLog"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6.5" x2="20" y2="6.5" stroke="currentColor"/><line x1="9" y1="3.5" x2="15" y2="3.5" stroke="currentColor"/><path d="M6 6.5 L7 21 L17 21 L18 6.5" fill="none" stroke="currentColor"/><line x1="10" y1="10" x2="10" y2="17.5" stroke="currentColor"/><line x1="14" y1="10" x2="14" y2="17.5" stroke="currentColor"/></svg>清空</button>
+            <button class="mini" id="btnLogToggle"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5 L12 8.5 L18 14.5" fill="none" stroke="currentColor"/></svg>收起</button>
+          </div>
+          <div class="log-view" id="logView"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="viewDash">
+      <div class="dash-frame">
+        <div class="dash-bar"><span class="dash-source" id="dashSource">已按当前作品数据重建 · 526 条作品</span><span class="grow"></span>
+          <button class="dash-btn" id="btnFull"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 L4 4 L9 4" fill="none" stroke="currentColor"/><path d="M15 4 L20 4 L20 9" fill="none" stroke="currentColor"/><path d="M20 15 L20 20 L15 20" fill="none" stroke="currentColor"/><path d="M9 20 L4 20 L4 15" fill="none" stroke="currentColor"/></svg>全屏观看</button></div>
+        <div class="dash-web"><iframe id="dashFrame" src="../dashboard/index.html" title="作品数据全景看板"></iframe></div>
+      </div>
+    </section>
+
+    <section class="view" id="viewEcom">
+      <div class="ecom-web"><iframe id="ecomFrame" src="../ecom/index.html" title="客户价值分群分析"></iframe></div>
+    </section>
+  </main>
+</div>
+
+<div class="dialog-mask" id="settingsMask">
+  <div class="card dialog" style="min-width:500px">
+    <h3 style="font-size:18px; font-weight:700; color:#0F172A;">大模型设置</h3>
+    <p class="tip" style="font-size:12px; color:#64748B;">优先读环境变量 DEEPSEEK_API_KEY；这里填的只在本次运行有效，不写入文件。</p>
+    <label>API Key</label>
+    <div class="input-wrap"><input class="input" id="edKey" type="password" placeholder="sk-...">
+      <button class="mini eye" id="btnEye" title="显示或隐藏 API Key" type="button"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C7 5 17 5 21 12 C17 19 7 19 3 12" fill="none" stroke="currentColor"/><ellipse cx="12.0" cy="12.0" rx="2.6" ry="2.6" fill="none" stroke="currentColor"/></svg></button></div>
+    <label>Base URL</label><input class="input" id="edBase" value="https://api.deepseek.com">
+    <label>单块超时</label>
+    <div class="timeout-row"><input class="input" id="edTimeout" type="number" min="10" max="300" value="45"><span>秒</span></div>
+    <div class="test-note" id="lbTest" style="font-size:12px; color:#64748B;"></div>
+    <div class="row">
+      <button class="btn ghost" id="btnTest" type="button"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="currentColor"/></svg>测试连接</button>
+      <span class="grow"></span>
+      <button class="dialog-btn" id="btnCancel" type="button">取消</button>
+      <button class="dialog-btn default" id="btnSave" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var PAYLOAD = {"traffic": {"title": "流量健康总结", "model": "deepseek-flash", "html": "<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">首屏整体偏弱：5s完播率均值 0.5122，2s跳出率均值 0.2882，即近三成观众在 2 秒内划走（依据：avg_bounce_2s 为 0.2882）。</li>\n<li style=\"\">首屏与播放量的相关性低于内容留存：5s完播率与播放量相关 0.302，2s跳出率为 -0.158（依据：corr 中 5s完播率 为 0.302、2s跳出率 为 -0.158）。</li>\n<li style=\"\">本账号无封面点击率数据（仅 7/448 条有值），首屏能力以上述两指标代替（依据：ctr_coverage 为 7/448）。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">完播率均值 0.2581，平均播放时长 12.36 秒，内容留存是播放量的更强变量（依据：完播率与播放量相关 0.431，平均播放时长相关 0.344）。</li>\n<li style=\"\">完播率随播放量分桶单调上升：&lt;1万 为 0.0958，20万+ 为 0.3572（依据：play_buckets 对应 avg_finish）。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">主力区间是 1-5万，269 条，占公开作品多数（依据：该桶 count 为 269）。</li>\n<li style=\"\">明显掉队的是 &lt;1万，仅 12 条，完播率 0.0958、5s完播率 0.352，均为各桶最低（依据：&lt;1万 桶 avg_finish 为 0.0958、avg_finish_5s 为 0.352）。</li>\n<li style=\"\">20万+ 仅 22 条，但完播率 0.3572 最高（依据：20万+ 桶 avg_finish 为 0.3572）。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">内容行但没分发：2024-10-11《队友:我给你断后…》播放 11754，完播率 0.2685，高于全账号均值 0.2581（依据：该条 finish 为 0.2685，avg_finish 为 0.2581）。</li>\n<li style=\"\">分发了但没留住：2025-03-07《分享一下我的键位以及灵敏度…》播放 262813，完播率仅 0.1647，低于均值 0.2581（依据：该条 finish 为 0.1647）。</li>\n<li style=\"\">分发了但没留住：2025-08-30《限时英雄钥匙即将下架…》播放 170329，完播率 0.1163，为高播放异常中最低（依据：该条 finish 为 0.1163）。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">把 2024-10-11 那条断后视频的标题与封面拆出来，套用到下一条同题材作品上再发一次（依据：该条播放 11754、完播率 0.2685）。</li>\n<li style=\"\">键位灵敏度类选题先写 3 秒内给出结论的开头，再发下一条（依据：该类高播放条完播率 0.1647，低于均值 0.2581）。</li></ul>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;\">数字回查：20万、5万、20万、20万 等 8 个数值在事实包中找不到，需人工核对。</p>", "check": 8}, "content": {"title": "内容复盘", "model": "deepseek-v4-pro", "html": "<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">1. 角色/武器名直接入标题，且绑定「兑换/获取/强度」决策语境。</span> top20 中 12 条标题含具体角色或武器名（仲达、孟获、幻神、蔡文昭、步练师、黑鲨等）。「幻神」标签均播放 91316，高于大盘均播放 66270；「仲达」标签均播放 80985；「孟获」标签均播放 72648。标题不是单纯展示，而是「值不值得换」「和 XX 比谁强」这类可站队问题。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">2. 疑问句标题占比高，且多为二选一或反常识设问。</span> top20 中 9 条为疑问句，例如「多少钥匙合成幻神算欧皇呢？」「为什么说 M200 幻神和竞技荣光要优先选择幻神呢？」。这类标题的完播率普遍高于 0.35：前者 0.2844，后者 0.3579，而大盘平均完播率为 0.2581。反常识设问「没想到 AK47-黑鲨比火麒麟和王者之心还厉害吧」完播率 0.3736。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">3. 版本节点词反复出现，蹭赛季更新与返场活动。</span> 「CF手游9周年」标签 count 124，均播放 69902；「cf手游葫芦娃返场」count 39，均播放 83132；「cf手游虹儿登场」count 37，均播放 82167。top 榜中「12月6日全民白嫖背包配置页+万能觉醒石」播放 237276，直接绑定具体日期与活动名。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">1-3min 视频不是「时长拉长但内容密度没跟上」这么简单，而是完播率崩到 0.0806，连 1min 视频的 0.2603 三分之一都不到。</span> 1-3min 视频 avg_finish 为 0.0806，1min 视频为 0.2603，图文为 0.3634。bottom 榜里「我教你玩跳枪！我现在强得可怕！」是 1-3min 视频，完播率 0.0124，播放 10233。这说明观众在前几秒就跑了，不是中后段流失。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">2. 低效内容集中在「个人操作展示」和「怀旧情绪」两类，没有给观众一个明确的「可带走信息」。</span> bottom 榜中「单挑弓箭没怕过」完播率 0.0526，「记忆好像只剩下碎片了」完播率 0.0527，「我没有害怕呀！因为我是一号位！」完播率 0.059。这些标题没有武器强度、兑换建议、点位教学等具体信息点，观众看完不知道能得到什么。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">3. 部分低效内容标题含「我」字开头，把视频做成了个人动态而非内容供给。</span> 「我不敢相信我抽到沙鹰宇航兔兔之后会有多强」完播率 0.1104，「我最喜欢的绿皮AWM怎么把我打得落花流水」完播率 0.2166。这类标题的出发点是创作者自己的体验，不是观众关心的「我该换什么」「我该怎么打」。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">选题 1：仲达 vs 仁德：从零开始第一把赏金令主武器到底换谁？（依据：「仲达」标签均播放 80985，高于大盘 66270；top 榜同题材「从零开始哪一把赏金令主武器最值得兑换呢？仲达和仁德或许是首选」播放 215848，完播率 0.3841）</span></p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">选题 2：幻神合成钥匙数实测：多少把出算欧、多少把算非？（依据：「幻神」标签均播放 91316，高于大盘 66270；top 榜「多少钥匙合成幻神算欧皇呢」播放 330734，完播率 0.2844）</span></p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\"font-weight:600;\">选题 3：葫芦娃返场道具兑换优先级：先换角色还是先换武器？（依据：「cf手游葫芦娃返场」标签均播放 83132，高于大盘 66270；top 榜「最强白嫖重狙巴雷特雷神要翻身了？步练师的含金量还在提高」带该标签，播放 229698，完播率 0.3727）</span></p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;\">数字回查：200  等 1 个数值在事实包中找不到，需人工核对。</p>", "check": 1}, "audience": {"title": "受众响应结构", "model": "deepseek-flash", "html": "<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">1-3min视频的涨粉效率最高（依据：fan_per_10k 为 1.31，高于 1min-视频的 1.17 和 图文的 0.26）。</li>\n<li style=\"\">1min-视频是主页访问的主力（依据：profile_rate 为 0.54，与账号整体 0.53 基本持平，且发布 420 条，是唯一有规模效应的品类）。</li>\n<li style=\"\">1-3min视频主页率略低于 1min-视频（依据：profile_rate 为 0.5，比 1min-视频低 0.04），但涨粉更高，说明看完长视频的人更少、但更愿意关注。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">图文均播放最高（依据：avg 为 94647，高于 1min-视频的 66476 和 1-3min视频的 31686），但主页率最低（依据：profile_rate 为 0.19，仅为 1min-视频 0.54 的三分之一）。</li>\n<li style=\"\">图文涨粉最差（依据：fan_per_10k 为 0.26，是 1min-视频 1.17 的约五分之一）。</li>\n<li style=\"\">图文完播率反而最高（依据：avg_finish 为 0.3634，高于 1min-视频的 0.2603），说明人看完了，但不点主页、不关注。结论：图文带来的是「看完就走」的流量，不是「想认识你」的人。</li>\n<li style=\"\">佐证：播放第三的图文作品（依据：plays 为 687719）主页访问为 0、涨粉为 0。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">12 点和 20 点是发布量最大的两个时段（依据：count 分别为 150 和 125），也是播放总量最高的两个时段（依据：plays 分别为 10475528 和 9436884）。</li>\n<li style=\"\">20 点均播放最高（依据：avg 为 75495，高于 12 点的 69836），说明晚间发布的作品单条表现更好。</li>\n<li style=\"\">8 点发布 48 条、均播放 64088（依据：avg 为 64088），低于 20 点，早间不是高效时段。</li>\n<li style=\"\">周内发布量分布均匀（依据：各天 count 在 60~69 之间），该项无法支撑「哪天人群更活跃」的判断。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">把本周图文发布量从当前节奏压到 0 条，改发 1min-视频（依据：图文 fan_per_10k 仅 0.26）。</li>\n<li style=\"\">明天 20 点档排一条 1-3min视频（依据：该品类 fan_per_10k 为 1.31，全品类最高）。</li></ul>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">以上为内容侧推断，非平台人群画像。</p>", "check": 0}, "funnel": {"title": "行为漏斗", "model": "deepseek-v4-pro", "html": "<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">播放 → 互动：29688982 次播放产生 277042 次互动，转化率 0.93%（依据：inter_rate 为 0.93）。</li>\n<li style=\"\">互动 → 主页访问：277042 次互动带来 156338 次主页访问，转化率 56.43%（依据：156338 ÷ 277042）。</li>\n<li style=\"\">主页访问 → 新增关注：156338 次主页访问带来 3354 个粉丝，转化率 2.15%（依据：3354 ÷ 156338）。</li>\n<li style=\"\">掉得最狠的是「播放 → 互动」这一级：播放到互动只剩 0.93%，而互动到主页还有 56.43%，主页到关注还有 2.15%。第一级直接砍掉 99.07% 的人（依据：100% - 0.93%）。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">大约 190 次播放带来 1 个主页访问（依据：29688982 ÷ 156338 = 189.9）。</li>\n<li style=\"\">大约 8853 次播放带来 1 个粉丝（依据：29688982 ÷ 3354 = 8852.1）。</li>\n<li style=\"\">换句话说，账号平均每 1 万播放只涨 1.13 个粉丝（依据：fan_per_10k 为 1.13）。</li></ul>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">主页访问率最高的单条是「我没看见他什么时候丢有手雷过来呀」，播放 1066319，主页访问 45540，主页访问率 4.27%（依据：45540 ÷ 1066319）。这条完播率 0.4552，远高于账号均值 0.2581。</li>\n<li style=\"\">涨粉最高的也是同一条，带来 465 个粉丝，单条粉丝转化率 0.044%（依据：465 ÷ 1066319），是账号均值 0.01% 的 4.4 倍。</li>\n<li style=\"\">共同点一：完播率明显高于均值。上述两条高转化作品完播率分别为 0.4552 和 0.5365，账号均值为 0.2581（依据：avg_finish 为 0.2581）。</li>\n<li style=\"\">共同点二：都是「1min-视频」类型。该类型主页访问率 0.54%，涨粉率 1.17/万，均高于图文（0.19%、0.26/万）和 1-3min 视频（0.5%、1.31/万）中的图文（依据：genres 中 profile_rate 与 fan_per_10k）。</li>\n<li style=\"\">共同点三：内容带具体武器或角色名，如「手雷」「蔡文昭」「步练师」「仲达」，且标题用问句或反常识句式。但该项无数据支撑标题句式与转化的因果关系，仅从 top 列表标题观察得出。</li></ul>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">本工具只覆盖平台内行为漏斗，终点是主页访问和关注。咨询、私信、下单、成交均无数据（依据：data_gaps 中明确「没有咨询/私信/下单/成交字段」）。如需成交漏斗，必须接入私信或小店数据，否则无法继续往下拆。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;\">数字回查：56.43%、2.15%、56.43%、2.15% 等 10 个数值在事实包中找不到，需人工核对。</p>", "check": 10}, "comment": {"title": "评论线索", "model": "deepseek-flash", "html": "<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">本块无评论文本（依据：<span style=\"\">data_gaps</span> 标注「导出表只有评论数量，没有评论文本」），只能做评论量异常识别，不能做观点提炼。</p>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">「下个赛季你们就老实了，全民孟获！」评论 3373、播放 375502，比值约 0.90%，为 top20 最高（依据：该条 comment 为 3373、plays 为 375502）。推测为争议型（推测，无文本佐证）。</li>\n<li style=\"\">「赏金令角色最推荐兑换蔡文昭？步练师两百级才两个碎片！」评论 1999、播放 783797，比值约 0.26%（依据：comment 1999、plays 783797）。推测为争议型（推测）。</li>\n<li style=\"\">「12月6日全民白嫖背包配置页+万能觉醒石？」评论 1185、播放 237276，比值约 0.50%（依据：comment 1185、plays 237276）。推测为求助型（推测）。</li>\n<li style=\"\">对照低比值：「分享一下我的键位以及灵敏度」评论 89、播放 262813，比值约 0.03%（依据：comment 89、plays 262813），说明高比值不是普遍现象。</li></ul>\n<ol style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\"\">「我没看见他什么时候丢有手雷过来呀！」评论 3730</li>\n<li style=\"\">「下个赛季你们就老实了，全民孟获！」评论 3373</li>\n<li style=\"\">「赏金令角色最推荐兑换蔡文昭？」评论 1999</li>\n<li style=\"\">「这波赏金令调整有啥说法？全民清空赏金令？」评论 1400</li>\n<li style=\"\">「12月6日全民白嫖背包配置页+万能觉醒石？」评论 1185</li></ol>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">动作：明天逐条读前 50 条评论，记录高频问题原句与出现次数。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">导出评论明细（当前 <span style=\"\">comments_detail</span> 为 null）后，本块可升级为高频问题、痛点、负面反馈提炼。</p>", "check": 0}, "action": {"title": "运营动作建议", "model": "deepseek-v4-pro", "html": "<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">下周起不再发布 1-3 分钟视频。该体裁平均完播率为 0.0806，是 1 分钟视频 0.2603 的三分之一不到（依据：1-3min视频 avg_finish 为 0.0806，1min-视频 avg_finish 为 0.2603）。预期影响：整体完播率不再被低效体裁拉低。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">下周所有新视频统一在 20:00 发布。该时段平均播放为 75495，是全天最高（依据：hours 中 h=20 的 avg 为 75495）。预期影响：单条视频初始播放量。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">下周所有内容控制在 1 分钟以内。1 分钟视频平均播放 66476，高于 1-3 分钟视频的 31686（依据：1min-视频 avg 为 66476，1-3min视频 avg 为 31686）。预期影响：单条视频播放量。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">下周不再发布键位、灵敏度、准心类教程。此类内容播放高但完播低，例如「分享一下我的键位以及灵敏度」播放 262813，完播率仅 0.1647（依据：top 中该条 finish 为 0.1647）。预期影响：整体完播率。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">下周图文只发赏金令或武器兑换类内容。图文平均播放 94647，高于 1 分钟视频的 66476（依据：图文 avg 为 94647，1min-视频 avg 为 66476）。预期影响：图文单条播放量。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">以上建议基于 526 条公开作品，数据截至 2025-12-29。</p>\n<p style=\" margin-top:6px; margin-bottom:6px; margin-left:40px; margin-right:40px; -qt-block-indent:0; text-indent:0px;\">数字回查：2025 等 1 个数值在事实包中找不到，需人工核对。</p>", "check": 1}};
+var MODULES = ["大模型分析", "作品全景看板", "电商客户分析"];
+var SUBTITLES = ["本地算指标，模型做归因：六块复盘一次生成",
+                 "8 张图表 · 526 条作品明细",
+                 "6,000 订单 / 200 客户 · 数量 × 单价"];
+var PAGE_TITLES = ["作品数据大模型分析", "作品数据全景看板", "客户价值分群分析"];
+var logView = document.getElementById('logView');
+function log(msg){
+  var d = new Date();
+  var t = [d.getHours(),d.getMinutes(),d.getSeconds()].map(function(x){return String(x).padStart(2,'0')}).join(':');
+  logView.textContent += '[' + t + '] ' + msg + '\n';
+  logView.scrollTop = logView.scrollHeight;
+}
+log('作品列表导出.xlsx 已载入：526 条作品（公开 448）');
+log('本地指标已计算：累计播放 29,688,982，完播率 25.8%');
+log('看板已按当前作品数据重建：_dashboard_view.html');
+log('当前大模型分析结果：作品复盘报告_20261207_1406.html（生成于 2026-12-07 13:55:52）');
+log('六块分析完成：deepseek-flash / deepseek-v4-pro，20 处数字待核');
+
+function switchModule(idx){
+  ['Llm','Dash','Ecom'].forEach(function(n,i){
+    document.getElementById('view'+n).classList.toggle('active', i===idx);
+  });
+  document.querySelectorAll('.sidebar > .nav').forEach(function(b,i){ b.classList.toggle('active', i===idx); });
+  var isLlm = idx===0, isDash = idx===1, isEcom = idx===2;
+  document.getElementById('btnImport').style.display = (isLlm||isDash) ? 'inline-flex' : 'none';
+  document.getElementById('btnRefresh').style.display = isDash ? 'inline-flex' : 'none';
+  document.getElementById('llmDiv').style.display = isLlm ? 'inline-block' : 'none';
+  ['btnSettings','btnStop','btnExport','btnRun'].forEach(function(id){
+    document.getElementById(id).style.display = isLlm ? 'inline-flex' : 'none';
+  });
+  document.getElementById('ecomBar').style.display = isEcom ? 'flex' : 'none';
+  document.getElementById('subCaption').style.display = isEcom ? 'block' : 'none';
+  document.getElementById('subnav').style.display = isEcom ? 'block' : 'none';
+  document.getElementById('pageTitle').textContent = PAGE_TITLES[idx];
+  document.getElementById('pageSub').textContent = SUBTITLES[idx];
+}
+document.querySelectorAll('.sidebar > .nav').forEach(function(b){
+  b.addEventListener('click', function(){ switchModule(parseInt(b.dataset.view,10)); });
+});
+document.querySelectorAll('[data-ecom]').forEach(function(b){
+  b.addEventListener('click', function(){
+    try{
+      var doc = document.getElementById('ecomFrame').contentDocument;
+      var target = doc ? doc.getElementById(b.dataset.ecom) : null;
+      if(target) target.click();
+    }catch(e){}
+  });
+});
+var ecomPages = ["数据概览", "客户分群", "图表分析", "运营洞察"];
+document.querySelectorAll('.subnav .nav').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.subnav .nav').forEach(function(x){ x.classList.toggle('active', x===b); });
+    var name = ecomPages[parseInt(b.dataset.page,10)];
+    var want = {'数据概览':'数据清洗明细','客户分群':'客户分群明细','图表分析':'图表分析','运营洞察':'运营洞察'}[name];
+    try{
+      var doc = document.getElementById('ecomFrame').contentDocument;
+      var hs = Array.prototype.slice.call(doc ? doc.querySelectorAll('h2') : []);
+      var target = hs.filter(function(h){ return h.textContent.indexOf(want)>=0; })[0];
+      if(target && target.scrollIntoView) target.scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){}
+  });
+});
+
+var running = false;
+function runAnalysis(){
+  if(running) return;
+  running = true;
+  document.getElementById('progress').classList.add('show');
+  document.getElementById('progress').firstElementChild.style.width = '0%';
+  document.getElementById('btnStop').disabled = false;
+  log('开始六块分析：' + Object.keys(PAYLOAD).map(function(k){return PAYLOAD[k].title}).join(' / '));
+  var keys = Object.keys(PAYLOAD), done = 0;
+  keys.forEach(function(k,i){
+    var st = document.getElementById('status-'+k);
+    st.className = 'llm-status status-busy'; st.textContent = '◐ 运行中';
+    setTimeout(function(){
+      document.getElementById('body-'+k).innerHTML = PAYLOAD[k].html;
+      st.className = 'llm-status status-ok';
+      st.textContent = '● 完成' + (PAYLOAD[k].check ? '（'+PAYLOAD[k].check+' 处待核）' : '');
+      done++;
+      document.getElementById('progress').firstElementChild.style.width = (done/keys.length*100)+'%';
+      log('[' + PAYLOAD[k].title + '] 完成 · ' + PAYLOAD[k].model);
+      if(done===keys.length){
+        running = false;
+        document.getElementById('btnStop').disabled = true;
+        document.getElementById('progress').classList.remove('show');
+        document.getElementById('chipLlm').className = 'chip-ok';
+        document.getElementById('chipLlm').textContent = '●  大模型：6 块完成';
+        log('六块复盘已生成，可点击「导出报告」。');
+      }
+    }, 260*(i+1));
+  });
+}
+document.getElementById('btnRun').addEventListener('click', runAnalysis);
+document.getElementById('btnImport').addEventListener('click', function(){
+  log('导入作品数据：作品列表导出.xlsx（526 条，公开 448）');
+  log('KPI 已刷新；点击「开始分析」生成六块复盘。');
+});
+document.getElementById('btnStop').addEventListener('click', function(){
+  running = false; document.getElementById('btnStop').disabled = true;
+  document.getElementById('progress').classList.remove('show'); log('已停止未开始的分析块。');
+});
+document.getElementById('btnClearLog').addEventListener('click', function(){ logView.textContent = ''; });
+document.getElementById('btnLogToggle').addEventListener('click', function(){
+  var v = logView.style.display;
+  logView.style.display = v==='none' ? 'block' : 'none';
+  this.innerHTML = '<svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 L12 15.5 L18 9.5" fill="none" stroke="currentColor"/></svg>' + (v==='none' ? '收起' : '展开');
+  document.getElementById('logCard').style.height = v==='none' ? '148px' : '52px';
+});
+document.getElementById('btnSettings').addEventListener('click', function(){ document.getElementById('settingsMask').classList.add('show'); });
+document.getElementById('btnCancel').addEventListener('click', function(){ document.getElementById('settingsMask').classList.remove('show'); });
+document.getElementById('btnEye').addEventListener('click', function(){
+  var key = document.getElementById('edKey');
+  var show = key.type === 'password';
+  key.type = show ? 'text' : 'password';
+  this.innerHTML = '<svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C7 5 17 5 21 12 C17 19 7 19 3 12" fill="none" stroke="currentColor"/><ellipse cx="12.0" cy="12.0" rx="2.6" ry="2.6" fill="none" stroke="currentColor"/><line x1="4" y1="4" x2="20" y2="20" stroke="currentColor"/></svg>';
+  if(!show) this.innerHTML = '<svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C7 5 17 5 21 12 C17 19 7 19 3 12" fill="none" stroke="currentColor"/><ellipse cx="12.0" cy="12.0" rx="2.6" ry="2.6" fill="none" stroke="currentColor"/></svg>';
+});
+document.getElementById('btnTest').addEventListener('click', function(){
+  var key = document.getElementById('edKey').value.trim();
+  var note = document.getElementById('lbTest');
+  if(!key){ note.textContent = '提示：API Key 为空'; return; }
+  note.textContent = '静态演示：未调用接口；桌面版会用 deepseek-flash 测试连接。';
+});
+document.getElementById('btnSave').addEventListener('click', function(){
+  document.getElementById('settingsMask').classList.remove('show');
+  log('模型设置已更新：Base URL=' + document.getElementById('edBase').value +
+      '，单块超时=' + document.getElementById('edTimeout').value + '秒（本地摘要通道，未调用接口）。');
+});
+document.getElementById('btnRefresh').addEventListener('click', function(){
+  document.getElementById('dashFrame').src = '../dashboard/index.html?t=' + Date.now();
+  document.getElementById('dashSource').textContent = '已按当前作品数据重建 · 526 条作品';
+  log('看板已按当前作品数据重建：_dashboard_view.html');
+});
+document.getElementById('btnFull').addEventListener('click', function(){
+  var el = document.getElementById('viewDash');
+  if(el.requestFullscreen){ el.requestFullscreen(); }
+});
+document.getElementById('btnExport').addEventListener('click', function(){
+  var style = 'h1{font-size:20px;color:#0F172A} h2{font-size:16px;color:#1E293B}table{border-collapse:collapse} td,th{border:1px solid #E6ECF5;padding:5px 9px}blockquote{color:#64748B}';
+  var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>作品数据复盘报告</title><style>' + style + '</style></head><body>' +
+    '<h1>作品数据复盘报告</h1><p>数据文件：作品列表导出.xlsx ｜ 526 条（公开 448）｜ 区间 2024-06-27 ~ 2025-12-29</p>';
+  Object.keys(PAYLOAD).forEach(function(k){ html += '<h2>' + PAYLOAD[k].title + '</h2>' + PAYLOAD[k].html; });
+  html += '</body></html>';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
+  a.download = '作品复盘报告_作品列表导出.html'; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  log('报告已导出：作品复盘报告_作品列表导出.html');
+});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById('body-'+b.dataset.copy).innerText;
+    if(t.indexOf('导入作品数据后点击')>=0) return;
+    navigator.clipboard.writeText(t).then(function(){
+      b.textContent = '已复制'; setTimeout(function(){ b.textContent = '复制'; },1200);
+    });
+  });
+});
+setTimeout(runAnalysis, 800);
+</script>
+</body></html>
