@@ -21,8 +21,8 @@
   })()
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>电商客户价值分层分析系统 · 静态演示</title>
-  <meta name="description" content="Python / pandas / scikit-learn / PyQt5 电商客户价值分层分析工具的静态演示：初始状态与桌面工具一致，点击导入数据、运行分析可复现字段识别、清洗退款、RFM + KMeans 分群与六图报告。">
+  <title>电商客户价值分层分析系统 v3.1 · 静态演示</title>
+  <meta name="description" content="运营数据工作台 v3.1（Python / PyQt5 / ECharts / scikit-learn）的电商客户分析模块静态演示：与桌面工具初始状态一致，可复现字段识别、清洗退款、RFM + KMeans 分群与新版六图报告；另含大模型内容复盘与作品全景看板两个模块。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='sans-serif'%3EE%3C/text%3E%3C/svg%3E">
   <style>
     :root { --line:#e6eaf0; --soft:#f8fafc; --muted:#94a3b8; --ink:#0f172a; --accent:#2563eb; }
@@ -137,7 +137,7 @@
 <body>
   <div class="app">
     <aside class="side">
-      <div class="brand"><b>客户价值分层</b><small>Customer Value Analytics</small></div>
+      <div class="brand"><b>运营数据工作台 v3.1</b><small>Customer Value Analytics</small><div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#94a3b8">大模型分析 · 六块内容复盘</span><a href="../dashboard/index.html" style="font-size:11px;color:var(--accent);text-decoration:none">作品全景看板 ↗</a><span style="font-size:11px;color:var(--accent);font-weight:600">● 电商客户分析（当前）</span></div></div>
       <div class="navs">
         <button class="nav active" type="button" data-view="overview">数据概览</button>
         <button class="nav" type="button" data-view="segments">客户分群</button>
@@ -156,8 +156,8 @@
     <div class="main">
       <header class="top">
         <div>
-          <h1>电商客户价值分层分析系统</h1>
-          <p>导入订单数据后，系统将自动完成清洗、RFM 构建与客户分群</p>
+          <h1>电商客户价值分层分析系统 <small style="font-size:11px;font-weight:500;color:#64748b">v3.1 · 三模块工作台</small></h1>
+          <p>导入订单数据后自动完成清洗、RFM 构建与客户分群；v3.1 另含大模型内容复盘与作品全景看板两个模块</p>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="btnImport">导入数据</button>
@@ -235,7 +235,7 @@
       </div>
 
       <div class="logdock">
-        <div class="loghead"><b>运行日志</b><span id="logDate">2026年12月2日 星期三</span><button type="button" id="btnClearLog">清空</button></div>
+        <div class="loghead"><b>运行日志</b><span id="logDate">2026年12月7日 星期一</span><button type="button" id="btnClearLog">清空</button></div>
         <div class="logbody" id="logBody"></div>
       </div>
     </div>
@@ -283,9 +283,9 @@
   <script>
     var S = { data:false, model:true, analysis:false }
     var LOG = [
-      '[21:49:19] 已载入模型包：K=6，训练于 200 客户，创建于 2026-12-02 08:32:06',
+      '[21:49:19] 已载入模型包：K=6，训练于 200 客户，创建于 2026-12-02 20:32:06',
       '[21:49:19] K 扫描记录：K=2:0.356, K=3:0.377, K=4:0.406, K=5:0.418, K=6:0.428, K=7:0.413, K=8:0.434',
-      '[21:49:19] 提示：当前 openpyxl 为 3.0.10，建议升级（pip install -U openpyxl），否则导出文件无法用 pandas 读取'
+      '[21:49:19] v3.1 启动校验：模型包 / ECharts 内核 / openpyxl 版本均已就位'
     ]
     var cleanRows = [
       ['原始记录数', '6,000', '文件中的原始行数'],
@@ -395,7 +395,7 @@
       if (!S.analysis) {
         cw2.innerHTML = '<div class="empty" style="min-height:460px"><div><small>◫</small>暂无图表数据<br>导入订单数据并运行分析后，这里会显示六张分析图</div></div>'
       } else {
-        cw2.innerHTML = '<div class="chart-shell"><iframe src="report.html" title="六图离线报告" loading="lazy"></iframe></div><div class="legend">报告由工具同一条代码链路生成，ECharts 已内联，断网可看。<a href="report.html" target="_blank" rel="noopener" style="color:var(--accent)">新窗口打开 ↗</a>　<a href="report_test.html" target="_blank" rel="noopener" style="color:var(--accent)">另一份测试集 3 群报告 ↗</a></div>'
+        cw2.innerHTML = '<div class="chart-shell"><iframe src="report.html" title="六图离线报告" loading="lazy"></iframe></div><div class="legend">v3.1 报告由工具同一条代码链路生成，ECharts 已内联，断网可看。<a href="report.html" target="_blank" rel="noopener" style="color:var(--accent)">新窗口打开 ↗</a>　<a href="report_test.html" target="_blank" rel="noopener" style="color:var(--accent)">另一份测试集 3 群报告 ↗</a></div>'
       }
 
       var iw = document.getElementById('insightWrap')
@@ -407,7 +407,8 @@
           '<h3>二、群体结构</h3><p>核心价值客户 32 人（16.0%）贡献 ¥632,257（23.96%）；活跃低价值客户 64 人（32.0%）贡献 ¥824,793（31.25%）；重要保持客户 23 人（11.5%）贡献 ¥496,638（18.82%），人均消费最高（¥21,593）。</p>' +
           '<h3>三、关键发现</h3><ul><li>核心与重要保持两类合计占 27.5% 人数、42.8% 销售额，是高价值基本盘。</li><li>沉睡客户与流失风险客户合计 57 人（28.5%），R 均值 203–223 天，召回窗口已经偏晚。</li><li>活跃低价值客户人数最多（32%），F 均值 27.5、M 均值 ¥12,887，适合做客单提升。</li><li>另一份电商订单测试数据集.csv（5,000 / 500）直接复用 K=6 时只覆盖 3 个簇、轮廓 0.244，说明跨数据集复用模型会损失分离度。</li></ul>' +
           '<h3>四、分群运营建议</h3><ul><li><b>核心价值客户</b>：维持权益与供货稳定，优先复购提醒，防止高价值人群流失。</li><li><b>重要保持客户</b>：高客单、长间隔，适合一对一维护与新品优先体验。</li><li><b>活跃低价值客户</b>：用凑单券与搭配推荐把频次转化为客单。</li><li><b>沉睡 / 流失风险客户</b>：分层召回，优先处理 M 均值仍高的沉睡客户。</li></ul>' +
-          '<h3>五、口径与局限</h3><p>销售额按「数量 × 单价」累计；本数据集无退货记录，退款冲减为 0；极端值缩尾至 99.9 分位但实际压制 0 个值。本页为静态演示，初始状态与桌面工具一致，结果由工具代码离线计算生成。</p>'
+          '<h3>五、口径与局限</h3><p>销售额按「数量 × 单价」累计；本数据集无退货记录，退款冲减为 0；极端值缩尾至 99.9 分位但实际压制 0 个值。本页为静态演示，初始状态与桌面工具一致，结果由工具代码离线计算生成。</p>' +
+          '<h3>六、v3.1 新增模块</h3><p>同一工作台内还有「大模型分析」（作品列表六块复盘，支持 DeepSeek 或本地摘要，导出 Markdown + HTML）与「作品全景看板」（8 图 + 明细表随导入数据重建，支持全屏观看）两个模块，可在作品集首页切换查看。</p>'
       }
     }
 
@@ -479,7 +480,7 @@
     })
     document.getElementById('btnModel').addEventListener('click', function () {
       S.model = true
-      log('已载入模型包：K=6，训练于 200 客户，创建于 2026-12-02 08:32:06')
+      log('已载入模型包：K=6，训练于 200 客户，创建于 2026-12-02 20:32:06')
       log('K 扫描记录：K=2:0.356, K=3:0.377, K=4:0.406, K=5:0.418, K=6:0.428, K=7:0.413, K=8:0.434')
       render()
     })
